@@ -1,0 +1,1317 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>FortuneNEXT PMS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>window.React&&window.ReactDOM||document.write('<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"><\/script><script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"><\/script>')</script>
+<script src="https://unpkg.com/htm@3.1.1/dist/htm.umd.js"></script>
+<script>window.htm||document.write('<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"><\/script>')</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+  /* Layout: fixed dark sidebar on the left, one working pane on the right; the pane holds one module at a time. */
+  :root {
+    --bg: #f1f4f6; --panel: #ffffff; --ink: #16222e; --muted: #5a6a78; --line: #d8e0e6;
+    --accent: #0f6b78; --accent-dark: #0b525c; --side: #12202b; --side-ink: #c4d2dd;
+    --vc: #1f9d6b; --vc-bg: #dff3ea; --occ: #c2413b; --occ-bg: #f9e1df;
+    --dirty: #b87a06; --dirty-bg: #fbefd2; --ooo: #5f6c79; --ooo-bg: #e3e8ec;
+    --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  html, body { height: 100%; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 14px;
+    padding-left: max(0px, env(safe-area-inset-left, 0px)); padding-right: max(0px, env(safe-area-inset-right, 0px)); }
+  #root { height: 100%; }
+  .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .ooo-hatch { background-image: repeating-linear-gradient(45deg, rgba(95,108,121,.18) 0 4px, transparent 4px 8px); }
+  .scroll-x { overflow-x: auto; }
+  input:focus-visible, select:focus-visible, button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .inv-paper { background: #fff; color: #111; }
+  .inv-compact { padding: 10px 14px !important; line-height: 1.25 !important; }
+  .inv-compact .p-1\.5 { padding: 1px 4px !important; }
+  .inv-compact .mt-10 { margin-top: 14px !important; }
+  .inv-compact .mt-4 { margin-top: 6px !important; }
+  .inv-compact .mt-3 { margin-top: 4px !important; }
+  .inv-compact .py-3 { padding-top: 4px !important; padding-bottom: 4px !important; }
+  .inv-compact .pb-3 { padding-bottom: 4px !important; }
+  .inv-compact .pt-2 { padding-top: 2px !important; }
+  .inv-compact img { max-height: 36px !important; width: auto; }
+  @media print {
+    html, body, #root, #root > div { height: auto !important; overflow: visible !important; }
+    body * { visibility: hidden !important; }
+    #print-area, #print-area * { visibility: visible !important; }
+    #print-area { position: absolute; left: 0; top: 0; width: 100%; }
+    .print-modal { position: static !important; overflow: visible !important; background: none !important; padding: 0 !important; }
+    .inv-paper { border: 0 !important; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+<script>
+  tailwind.config = { theme: { extend: { colors: {
+    bg: '#f1f4f6', panel: '#ffffff', ink: '#16222e', muted: '#5a6a78', line: '#d8e0e6',
+    accent: '#0f6b78', accentd: '#0b525c', side: '#12202b',
+    vc: '#1f9d6b', vcbg: '#dff3ea', occ: '#c2413b', occbg: '#f9e1df', dirty: '#b87a06', dirtybg: '#fbefd2', ooo: '#5f6c79', ooobg: '#e3e8ec'
+  } } } };
+</script>
+
+<div id="root"><div id="boot" style="padding:24px;font-family:system-ui,sans-serif;color:#16222e">Loading FortuneNEXT...</div></div>
+<script>
+setTimeout(function () {
+  var b = document.getElementById('boot'); if (!b) return;
+  var miss = []; if (!window.React) miss.push('React'); if (!window.ReactDOM) miss.push('ReactDOM'); if (!window.htm) miss.push('htm');
+  b.innerHTML = miss.length ? 'FortuneNEXT could not start because these libraries did not load: <b>' + miss.join(', ') + '</b>. Check your internet connection or ad blocker, then reload the page.'
+    : 'FortuneNEXT did not start. Reload the page. If this message stays, press F12, open Console and send the first red error.';
+}, 6000);
+</script>
+
+<script>
+const { useState, useMemo, useCallback, useEffect, useRef } = React;
+const html = htm.bind(React.createElement);
+
+/* ---------- icons ---------- */
+const ICONS = {
+  dashboard: 'M3 3h7v9H3z M14 3h7v5h-7z M14 12h7v9h-7z M3 16h7v5H3z',
+  tape: 'M3 3h18v18H3z M3 9h18 M3 15h18 M9 3v18 M15 3v18',
+  booking: 'M8 2v4 M16 2v4 M3 6h18v15H3z M3 10h18 M12 13v5 M9.5 15.5h5',
+  pos: 'M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z M9 7h6 M9 11h6 M9 15h4',
+  users: 'M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z',
+  designer: 'M14 2H6v20h12V6z M14 2v4h4 M9 12h6 M9 16h6',
+  report: 'M4 20V10 M10 20V4 M16 20v-7 M22 20H2',
+  gift: 'M3 8h18v4H3z M5 12v9h14v-9 M12 8v13 M12 8c-2-4-6-3-5 0 M12 8c2-4 6-3 5 0',
+  plus: 'M12 5v14 M5 12h14', x: 'M18 6L6 18 M6 6l12 12', out: 'M9 21H4V3h5 M16 17l5-5-5-5 M21 12H9',
+  search: 'M11 11m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0 M21 21l-4.3-4.3',
+  trash: 'M3 6h18 M8 6V4h8v2 M6 6l1 15h10l1-15', check: 'M20 6L9 17l-5-5',
+  ban: 'M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0 M5.6 5.6l12.8 12.8',
+  swap: 'M8 3L4 7l4 4 M4 7h16 M16 21l4-4-4-4 M20 17H4',
+  bed: 'M2 4v16 M2 8h18a2 2 0 0 1 2 2v10 M2 17h20 M6 8v9',
+  shirt: 'M20 7l-4-4-4 2-4-2-4 4 3 3 1-1v11h8V9l1 1z',
+  food: 'M4 3v7a2 2 0 0 0 4 0V3 M6 3v18 M18 3c-2 2-3 5-3 8h3v10',
+  settings: 'M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8 M12 2v3 M12 19v3 M2 12h3 M19 12h3',
+  lock: 'M5 11h14v10H5z M8 11V7a4 4 0 0 1 8 0v4',
+  building: 'M4 21V3h10v18 M14 9h6v12 M8 7h2 M8 11h2 M8 15h2 M2 21h20',
+  pencil: 'M4 20l4-1 11-11-3-3L5 16z', eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0',
+  download: 'M12 3v12 M7 10l5 5 5-5 M4 21h16', merge: 'M6 3v7a4 4 0 0 0 4 4h4a4 4 0 0 1 4 4v3 M3 6l3-3 3 3',
+  prod: 'M2 21h20 M4 21V9l6 4V9l6 4V3h4v18',
+  menu: 'M3 6h18 M3 12h18 M3 18h18', list: 'M8 6h13 M8 12h13 M8 18h13 M3 6h.01 M3 12h.01 M3 18h.01'
+};
+const Icon = ({ n, size = 16, cls = '' }) => html`<svg class=${cls} width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${ICONS[n] || ''} /></svg>`;
+
+/* ---------- constants & helpers ---------- */
+const PROPS = { GH1: 'Guest House 1', GH2: 'Guest House 2', TH: 'Transit House' };
+const TYPES = ['Standard', 'Deluxe', 'Suite'];
+const CATS = ['Restaurant', 'Laundry', 'VIP Amenities'];
+const MEALS = ['None', 'Breakfast', 'Lunch', 'Dinner', 'A-La-Carte', 'MRP Item'];
+const GUEST_CATS = ['Employee', 'Non-Employee'];
+const ST = {
+  VC: { label: 'Vacant Clean', c: 'text-vc', bg: 'bg-vcbg', bd: 'border-vc' },
+  OCC: { label: 'Occupied', c: 'text-occ', bg: 'bg-occbg', bd: 'border-occ' },
+  D: { label: 'Dirty', c: 'text-dirty', bg: 'bg-dirtybg', bd: 'border-dirty' },
+  OOO: { label: 'Out of Order', c: 'text-ooo', bg: 'bg-ooobg ooo-hatch', bd: 'border-ooo' }
+};
+const PERMS = [
+  ['bill', 'Make bills / post to room'], ['reservation', 'Take reservations'], ['checkin', 'Check-in'], ['checkout', 'Check-out'],
+  ['transfer', 'Room transfer'], ['roomStatus', 'Change room status'], ['reports', 'Sale, PLU & item-wise reports'],
+  ['editLines', 'Edit / remove lines on open invoice'], ['price', 'Edit item price at billing'], ['merge', 'Merge invoices and room folios'], ['production', 'Production, recipes & profit and loss']
+];
+const ALL = Object.fromEntries(PERMS.map(p => [p[0], true]));
+
+const pad = (n, l = 2) => String(n).padStart(l, '0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const today = () => iso(new Date());
+const addDays = (s, n) => { const d = new Date(s + 'T00:00:00'); d.setDate(d.getDate() + n); return iso(d); };
+const nights = (a, b) => Math.max(1, Math.round((new Date(b) - new Date(a)) / 864e5));
+const fmtD = s => { if (!s) return ''; const d = new Date(s.slice(0, 10) + 'T00:00:00'); return `${pad(d.getDate())}-${d.toLocaleString('en', { month: 'short' })}-${d.getFullYear()}`; };
+const money = n => '₹' + Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const uid = () => Math.random().toString(36).slice(2, 10);
+const overlaps = (a1, d1, a2, d2) => a1 < d2 && a2 < d1;
+
+function buildRooms() {
+  const out = [];
+  const add = (prop, no, i) => out.push({ id: prop + '-' + no, prop, no: String(no), type: TYPES[i % 3] });
+  let i = 0;
+  for (let n = 101; n <= 115; n++) add('GH1', n, i++);
+  for (let n = 201; n <= 215; n++) add('GH1', n, i++);
+  [101, 102, 103, 104, 105, 201, 202, 203, 204, 205].forEach(n => add('GH2', n, i++));
+  [29, 34, 386, 397, 398, 399, 400, 401, 402, 403, 404].forEach(n => add('TH', n, i++));
+  return out;
+}
+function seed() {
+  const rooms = buildRooms();
+  return {
+    v: 1, rooms, status: Object.fromEntries(rooms.map(r => [r.id, 'VC'])),
+    stays: [], invoices: [], items: [], depts: [], refs: [], guests: [], seq: 0, raw: [], purch: [], recipes: {}, exp: [],
+    users: [{ id: 'u1', name: 'Admin', pw: 'admin123', role: 'admin' }, { id: 'u2', name: 'User1', pw: 'user123', role: 'user' }],
+    perms: { user: { bill: true, reservation: true, checkin: true, checkout: true, transfer: true, roomStatus: true, reports: true } },
+    inv: {
+      org: 'Your Hotel Name', address: 'Street address, City, State - PIN', gstin: '', phone: '', title: 'TAX INVOICE', prefix: 'INV-', prefixF: 'F-', prefixL: 'L-', prefixV: 'V-',
+      footer: 'Thank you for your stay.', terms: 'Bill to BTC. Subject to jurisdiction of the local courts.', accent: '#0f6b78', size: 'md', align: 'left',
+      showRoom: true, showCategory: true, showResidency: true, showReference: true, showDepartment: true, showMeals: true, showTaxSplit: true, showStayDates: true,
+      signL: 'Guest Signature', signR: 'Authorised Signatory', logo: '', logoSize: 60
+    }
+  };
+}
+const KEY = 'fortunenext.pms.v1';
+function load() { try { const s = localStorage.getItem(KEY); if (s) { const d = JSON.parse(s); if (d && d.v === 1) { d.inv = Object.assign({}, seed().inv, d.inv); d.raw = d.raw || []; d.purch = d.purch || []; d.recipes = d.recipes || {}; d.exp = d.exp || []; d.refs = d.refs || []; return d; } } } catch (e) {} return seed(); }
+
+function foodOf(inv) {
+  const r = { qBreakfast: 0, qLunch: 0, qDinner: 0, Breakfast: 0, Lunch: 0, Dinner: 0, ALC: 0, MRP: 0, Other: 0 };
+  inv.lines.forEach(l => {
+    if (l.cat !== 'Restaurant') return; const a = l.qty * l.rate;
+    if (['Breakfast', 'Lunch', 'Dinner'].includes(l.meal)) { r[l.meal] += a; r['q' + l.meal] += l.qty; }
+    else if (l.meal === 'A-La-Carte') r.ALC += a; else if (l.meal === 'MRP Item') r.MRP += a; else r.Other += a;
+  });
+  return r;
+}
+const guestNames = inv => (inv.guests && inv.guests.length ? inv.guests.join(', ') : inv.guest);
+const unionG = (a, b) => { const o = a.slice(); b.forEach(n => { if (!o.includes(n)) o.push(n); }); return o; };
+const linkedGuests = (d, stayId) => { const t = d.stays.find(x => x.id === stayId), out = t ? [t.guest] : []; d.stays.forEach(x => { if (x.mergedTo === stayId && !out.includes(x.guest)) out.push(x.guest); }); return out; };
+const roomLabelOf = (d, id) => { const r = d.rooms.find(x => x.id === id); return r ? `${r.no} (${PROPS[r.prop]})` : ''; };
+const invNo = i => i.no || (i.status === 'merged' ? '(merged)' : 'Draft');
+const CAT_PFX = { Restaurant: 'prefixF', Laundry: 'prefixL', 'VIP Amenities': 'prefixV' }, CAT_DEF = { Restaurant: 'F-', Laundry: 'L-', 'VIP Amenities': 'V-' };
+const nextInvNo = (d, cat) => { if (!cat) { d.seq++; return d.inv.prefix + pad(d.seq, 5); } d.seqs = d.seqs || {}; d.seqs[cat] = (d.seqs[cat] || 0) + 1; return (d.inv[CAT_PFX[cat]] || CAT_DEF[cat]) + pad(d.seqs[cat], 5); };
+function calc(inv) {
+  const taxed = [], plain = [], byRate = {}, meals = { Breakfast: 0, Lunch: 0, Dinner: 0 };
+  let tx = 0, pl = 0;
+  inv.lines.forEach(l => {
+    const amt = l.qty * l.rate, row = { ...l, amt, taxAmt: amt * l.tax / 100 };
+    if (meals[l.meal] !== undefined) meals[l.meal] += l.qty;
+    if (l.tax > 0) { taxed.push(row); tx += amt; byRate[l.tax] = (byRate[l.tax] || 0) + row.taxAmt; } else { plain.push(row); pl += amt; }
+  });
+  const tax = Object.values(byRate).reduce((a, b) => a + b, 0);
+  return { taxed, plain, tx, pl, byRate, tax, meals, total: tx + pl + tax };
+}
+
+/* ---------- UI atoms ---------- */
+const inp = 'w-full h-9 px-2.5 rounded border border-line bg-white text-sm text-ink focus:border-accent';
+const btn = 'h-9 px-3 rounded text-sm font-medium inline-flex items-center justify-center gap-1.5 whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed';
+const btnP = btn + ' bg-accent text-white hover:bg-accentd';
+const btnS = btn + ' border border-line bg-white text-ink hover:bg-slate-50';
+const btnD = btn + ' bg-occ text-white hover:opacity-90';
+const card = 'bg-panel border border-line rounded';
+const th = 'text-left text-xs font-semibold text-muted uppercase tracking-wide px-3 py-2 bg-slate-50 border-b border-line whitespace-nowrap';
+const td = 'px-3 py-2 border-b border-line align-middle';
+
+const Field = ({ label, children, cls = '' }) => html`<label class=${'block min-w-0 ' + cls}><span class="block text-xs font-medium text-muted mb-1">${label}</span>${children}</label>`;
+const Pill = ({ s }) => html`<span class=${'inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ' + ST[s].bg + ' ' + ST[s].c}>${ST[s].label}</span>`;
+const Title = ({ icon, children, right }) => html`<div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+  <h1 class="text-lg font-semibold flex items-center gap-2"><${Icon} n=${icon} size=${20} cls="text-accent" />${children}</h1><div class="flex flex-wrap items-center gap-2">${right}</div></div>`;
+const Modal = ({ onClose, children, wide }) => html`<div class="print-modal fixed inset-0 z-50 flex items-start justify-center overflow-y-auto p-3 sm:p-8" style=${{ background: 'rgba(14,24,33,.55)' }} onClick=${onClose}>
+  <div class=${'bg-panel rounded border border-line w-full ' + (wide ? 'max-w-4xl' : 'max-w-lg')} onClick=${e => e.stopPropagation()}>${children}</div></div>`;
+const Empty = ({ icon, title, text }) => html`<div class="text-center py-10 px-4 text-muted"><${Icon} n=${icon} size=${28} cls="mx-auto mb-2 text-slate-400" /><div class="font-medium text-ink">${title}</div><div class="text-sm mt-1">${text}</div></div>`;
+
+/* ---------- shared invoice helpers, downloads ---------- */
+function doPrint(toast) {
+  let fired = false; const mark = () => { fired = true; };
+  window.addEventListener('beforeprint', mark, { once: true });
+  try { window.print(); } catch (e) {}
+  setTimeout(() => { window.removeEventListener('beforeprint', mark); if (!fired) toast('This viewer blocks printing. Use Download PDF and print that file, or run the app on your own host to print directly.'); }, 700);
+}
+const catLabel = c => (c === 'Restaurant' ? 'Food' : c);
+const secOrder = ['Restaurant', 'Laundry', 'VIP Amenities'];
+function sectionsOf(inv) {
+  const c = calc(inv), cats = secOrder.slice();
+  c.taxed.concat(c.plain).forEach(r => { if (!cats.includes(r.cat)) cats.push(r.cat); });
+  return cats.map(cat => {
+    const wt = c.taxed.filter(r => r.cat === cat), nt = c.plain.filter(r => r.cat === cat), all = wt.concat(nt);
+    const amt = all.reduce((a, r) => a + r.amt, 0), tax = all.reduce((a, r) => a + r.taxAmt, 0);
+    return { cat, label: catLabel(cat), wt, nt, amt, tax, total: amt + tax };
+  }).filter(x => x.wt.length || x.nt.length);
+}
+function xlsxBytes(sheets) {
+  const wb = XLSX.utils.book_new();
+  sheets.forEach(sh => { const ws = XLSX.utils.aoa_to_sheet(sh[1]); if (sh[2]) ws['!cols'] = sh[2].map(w => ({ wch: w })); XLSX.utils.book_append_sheet(wb, ws, sh[0].slice(0, 31)); });
+  return XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+}
+function invoiceSheet(inv, info, cfg) {
+  const c = calc(inv), R = [[cfg.org], [cfg.address], [cfg.title], []];
+  metaRows(inv, info, cfg).forEach(m => R.push([m[0], m[1]]));
+  R.push([]);
+  const H = ['#', 'Description', 'Qty', 'Rate', 'Amount', 'Tax %', 'Tax', 'Total'];
+  sectionsOf(inv).forEach(sc => {
+    R.push([sc.label.toUpperCase()]);
+    [['Items with tax', sc.wt], ['Items without tax', sc.nt]].forEach(g => {
+      if (!g[1].length) return; R.push([g[0]]); R.push(H);
+      g[1].forEach((r, i) => R.push([i + 1, r.name + ' (' + fmtD(r.date) + ')', r.qty, r.rate, r.amt, r.tax, r.taxAmt, r.amt + r.taxAmt]));
+    });
+    R.push(['', sc.label + ' total', '', '', sc.amt, '', sc.tax, sc.total], []);
+  });
+  R.push(['', 'Taxable items', '', '', c.tx], ['', 'Non-taxable items', '', '', c.pl]);
+  Object.keys(c.byRate).sort((a, b) => a - b).forEach(r => R.push(['', 'Tax @ ' + r + '%', '', '', '', +r, c.byRate[r]]));
+  R.push(['', 'Grand Total', '', '', '', '', '', c.total], [], [cfg.terms], [cfg.footer]);
+  return [['Invoice', R, [5, 54, 8, 10, 12, 8, 10, 12]]];
+}
+function metaRows(inv, info, cfg) {
+  return [
+    ['Invoice No.', invNo(inv)], ['Date', fmtD(inv.status === 'open' ? today() : inv.date)], ['Guest Name', info.guest],
+    cfg.showCategory && ['Category', info.category], ['Company', info.company || '-'],
+    cfg.showResidency && ['Resident / Non-Resident', info.resident],
+    cfg.showRoom && ['Room', info.room], cfg.showStayDates && info.arrive && ['Stay', `${fmtD(info.arrive)} to ${fmtD(info.depart)}`],
+    cfg.showReference && ['Reference', info.reference || '-'], cfg.showDepartment && ['Department', info.department || '-']
+  ].filter(Boolean);
+}
+const extraRooms = (inv, room) => {
+  const head = room ? `${room.no} (${PROPS[room.prop]})` : '', same = room ? ' (' + PROPS[room.prop] + ')' : '@@';
+  const labs = (inv.rooms || []).filter(l => l !== head), have = new Set(labs.map(l => l.split(' ')[0]));
+  const nums = [...new Set(inv.lines.map(l => l.room).filter(Boolean))].filter(n => !have.has(n) && (!room || n !== room.no));
+  const o = labs.map(l => (l.endsWith(same) ? l.split(' ')[0] : l)).concat(nums); return o.length ? ' + ' + o.join(', ') : '';
+};
+const hexRgb = h => [1, 3, 5].map(i => parseInt((h || '#0f6b78').slice(i, i + 2), 16) || 0);
+const csv = rows => '﻿' + rows.map(r => r.map(v => { v = String(v == null ? '' : v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(',')).join('\r\n');
+
+async function saveFile(name, make, toast) {
+  try {
+    const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
+    if (!dl) return toast('Saving files is not available in this view. Open the artifact in claude.ai.');
+    await dl.save({ filename: name, data: make() });
+    toast('Saved ' + name);
+  } catch (e) {
+    if (e && e.code === 'declined') return;
+    toast('Could not save the file' + (e && e.code ? ' (' + e.code + ')' : '') + '.');
+  }
+}
+
+function invoicePdf(inv, info, cfg) {
+  const { jsPDF } = window.jspdf, doc = new jsPDF({ unit: 'pt', format: 'a4' }), c = calc(inv), W = doc.internal.pageSize.getWidth(), ac = hexRgb(cfg.accent);
+  const rs = n => 'Rs. ' + Number(n).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const K = !!cfg.compact;
+  let y = K ? 28 : 40;
+  if (cfg.logo) { try { const p = doc.getImageProperties(cfg.logo), h = Math.min(cfg.logoSize || 60, K ? 34 : 80), w = p.width * h / p.height; doc.addImage(cfg.logo, p.fileType, 40, y, w, h); y += h + 8; } catch (e) {} }
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(16); doc.setTextColor(...ac); doc.text(cfg.org || '', 40, y + 12);
+  doc.setFontSize(13); doc.setTextColor(20); doc.text(cfg.title || 'INVOICE', W - 40, y + 12, { align: 'right' });
+  y += 28; doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(70);
+  const ad = doc.splitTextToSize(cfg.address || '', 320); doc.text(ad, 40, y); y += ad.length * 11;
+  const l2 = [cfg.gstin && 'GSTIN: ' + cfg.gstin, cfg.phone && 'Ph: ' + cfg.phone].filter(Boolean).join('   ');
+  if (l2) { doc.text(l2, 40, y); y += 11; }
+  y += 6; doc.setDrawColor(...ac); doc.setLineWidth(1.5); doc.line(40, y, W - 40, y); y += 16;
+  const meta = metaRows(inv, info, cfg);
+  for (let i = 0; i < meta.length; i += 2) {
+    let rows = 1;
+    [0, 1].forEach(k => {
+      const m = meta[i + k]; if (!m) return; const x = 40 + k * 260;
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(110); doc.text(m[0], x, y);
+      const t = doc.splitTextToSize(String(m[1]), 150); rows = Math.max(rows, t.length);
+      doc.setFont('helvetica', 'bold'); doc.setTextColor(20); doc.text(t, x + 105, y);
+    });
+    y += rows * (K ? 9 : 11) + (K ? 1 : 4);
+  }
+  const head = ['#', 'Description', 'Qty', 'Rate', 'Amount'], headT = head.concat(['Tax %', 'Tax', 'Total']);
+  const sec = (title, rows, tax) => {
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.setTextColor(...ac); doc.text(title, 40, y + 12);
+    doc.autoTable({
+      startY: y + 18, head: [tax ? headT : head],
+      body: rows.map((r, i) => [i + 1, r.name + ' (' + fmtD(r.date) + ')', r.qty, r.rate.toFixed(2), r.amt.toFixed(2)].concat(tax ? [r.tax, r.taxAmt.toFixed(2), (r.amt + r.taxAmt).toFixed(2)] : [])),
+      styles: { fontSize: K ? 7 : 8.5, cellPadding: K ? 1.2 : 3 }, headStyles: { fillColor: ac }, margin: { left: 40, right: 40 },
+      columnStyles: { 2: { halign: 'right' }, 3: { halign: 'right' }, 4: { halign: 'right' }, 5: { halign: 'right' }, 6: { halign: 'right' }, 7: { halign: 'right' } }
+    });
+    y = doc.lastAutoTable.finalY + (K ? 3 : 8);
+  };
+  sectionsOf(inv).forEach(sc => { if (sc.wt.length) sec(sc.label + ': items with tax', sc.wt, true); if (sc.nt.length) sec(sc.label + ': items without tax', sc.nt, false); });
+  if (y > 640) { doc.addPage(); y = 40; }
+  const tot = [['Taxable items', c.tx.toFixed(2)], ['Non-taxable items', c.pl.toFixed(2)]];
+  if (cfg.showTaxSplit) Object.keys(c.byRate).sort((a, b) => a - b).forEach(r => tot.push(['Tax @ ' + r + '%', c.byRate[r].toFixed(2)]));
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor(20); y += 8;
+  tot.forEach(t => { doc.text(t[0], W - 230, y); doc.text(t[1], W - 40, y, { align: 'right' }); y += K ? 11 : 14; });
+  doc.setDrawColor(...ac); doc.setLineWidth(1); doc.line(W - 230, y - 6, W - 40, y - 6);
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.text('Grand Total', W - 230, y + 9); doc.text(rs(c.total), W - 40, y + 9, { align: 'right' }); y += 34;
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(90);
+  const tm = doc.splitTextToSize(cfg.terms || '', W - 80); doc.text(tm, 40, y); y += tm.length * 10 + (K ? 12 : 30);
+  if (y > 780) { doc.addPage(); y = 60; }
+  doc.setTextColor(60); doc.setDrawColor(150); doc.setLineWidth(0.5);
+  doc.line(40, y, 200, y); doc.text(cfg.signL || '', 40, y + 11); doc.line(W - 200, y, W - 40, y); doc.text(cfg.signR || '', W - 40, y + 11, { align: 'right' });
+  doc.text(cfg.footer || '', W / 2, y + (K ? 26 : 36), { align: 'center' });
+  if (inv.status === 'void') { const n = doc.getNumberOfPages(); for (let p = 1; p <= n; p++) { doc.setPage(p); doc.setFont('helvetica', 'bold'); doc.setFontSize(90); doc.setTextColor(238, 196, 194); doc.text('VOID', 150, 560, { angle: 30 }); } }
+  return doc.output('arraybuffer');
+}
+
+function tablePdf(t, from, to, cfg) {
+  const { jsPDF } = window.jspdf, doc = new jsPDF({ unit: 'pt', format: 'a4', orientation: 'landscape' });
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.text(cfg.org || '', 40, 40); doc.setFontSize(12); doc.text(t.name, 40, 60);
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.text(t.sub || ('Period: ' + fmtD(from) + ' to ' + fmtD(to)), 40, 74);
+  doc.autoTable({ startY: 86, head: [t.heads], body: t.rows, styles: { fontSize: 8.5, cellPadding: 4 }, headStyles: { fillColor: hexRgb(cfg.accent) }, margin: { left: 40, right: 40 },
+    didParseCell: d => { if (d.section === 'body' && d.row.index === t.rows.length - 1) d.cell.styles.fontStyle = 'bold'; if (d.section === 'body' && t.redRows && d.column.index === t.redCol && t.redRows.includes(d.row.index)) { d.cell.styles.textColor = [200, 30, 30]; d.cell.styles.fontStyle = 'bold'; } } });
+  return doc.output('arraybuffer');
+}
+
+/* ---------- invoice view ---------- */
+function InvoiceView({ inv, info, cfg, sample }) {
+  const c = calc(inv);
+  const fs = cfg.compact ? '10px' : ({ sm: '11px', md: '12.5px', lg: '14px' }[cfg.size] || '12.5px');
+  const ac = cfg.accent || '#0f6b78';
+  const meta = metaRows(inv, info, cfg);
+  const sections = sectionsOf(inv);
+  const th8 = ['#', 'Description', 'Qty', 'Rate', 'Amount', 'Tax %', 'Tax', 'Total'];
+  const secTable = sc => html`<div key=${sc.cat} class="mt-3">
+    <div class="flex justify-between px-1.5 py-1 font-semibold" style=${{ background: ac, color: '#fff' }}><span>${sc.label}</span><span class="num">${money(sc.total)}</span></div>
+    <div class="scroll-x"><table class="w-full" style=${{ borderCollapse: 'collapse' }}>
+      <thead><tr style=${{ background: '#f1f3f4' }}>${th8.map((h, i) => html`<th key=${h} class=${'p-1.5 ' + (i < 2 ? 'text-left' : 'text-right')}>${h}</th>`)}</tr></thead>
+      <tbody>${[['Items with tax', sc.wt], ['Items without tax', sc.nt]].filter(g => g[1].length).map(g => html`<${React.Fragment} key=${g[0]}>
+        <tr><td colspan="8" class="px-1.5 pt-2 pb-0.5 font-semibold" style=${{ color: ac }}>${g[0]}</td></tr>
+        ${g[1].map((r, i) => html`<tr key=${r.id} style=${{ borderBottom: '1px solid #ddd' }}><td class="p-1.5">${i + 1}</td><td class="p-1.5">${r.name}<span style=${{ color: '#777' }}> · ${fmtD(r.date)}</span></td>
+          <td class="p-1.5 text-right num">${r.qty}</td><td class="p-1.5 text-right num">${r.rate.toFixed(2)}</td><td class="p-1.5 text-right num">${r.amt.toFixed(2)}</td>
+          <td class="p-1.5 text-right num">${r.tax}</td><td class="p-1.5 text-right num">${r.taxAmt.toFixed(2)}</td><td class="p-1.5 text-right num">${(r.amt + r.taxAmt).toFixed(2)}</td></tr>`)}<//>`)}</tbody></table></div></div>`;
+  const table = (rows, tax) => html`<div class="scroll-x"><table class="w-full" style=${{ borderCollapse: 'collapse' }}>
+    <thead><tr style=${{ background: ac, color: '#fff' }}>
+      <th class="text-left p-1.5">#</th><th class="text-left p-1.5">Description</th><th class="text-right p-1.5">Qty</th><th class="text-right p-1.5">Rate</th><th class="text-right p-1.5">Amount</th>
+      ${tax && html`<th class="text-right p-1.5">Tax %</th><th class="text-right p-1.5">Tax</th><th class="text-right p-1.5">Total</th>`}</tr></thead>
+    <tbody>${rows.map((r, i) => html`<tr key=${r.id} style=${{ borderBottom: '1px solid #ddd' }}>
+      <td class="p-1.5">${i + 1}</td><td class="p-1.5">${r.name}<span style=${{ color: '#777' }}> · ${r.cat} · ${fmtD(r.date)}</span></td>
+      <td class="p-1.5 text-right num">${r.qty}</td><td class="p-1.5 text-right num">${r.rate.toFixed(2)}</td><td class="p-1.5 text-right num">${r.amt.toFixed(2)}</td>
+      ${tax && html`<td class="p-1.5 text-right num">${r.tax}</td><td class="p-1.5 text-right num">${r.taxAmt.toFixed(2)}</td><td class="p-1.5 text-right num">${(r.amt + r.taxAmt).toFixed(2)}</td>`}</tr>`)}
+      ${!rows.length && html`<tr><td colspan=${tax ? 8 : 5} class="p-2 text-center" style=${{ color: '#888' }}>No items</td></tr>`}</tbody></table></div>`;
+  return html`<div class=${'inv-paper relative p-5 sm:p-7 border border-line' + (cfg.compact ? ' inv-compact' : '')} style=${{ fontSize: fs, lineHeight: 1.45 }}>
+    ${inv.status === 'void' && html`<div class="absolute inset-0 flex items-center justify-center pointer-events-none"><div style=${{ fontSize: '84px', fontWeight: 700, color: 'rgba(194,65,59,.22)', transform: 'rotate(-18deg)' }}>VOID</div></div>`}
+    ${sample && html`<div class="text-center mb-2" style=${{ color: '#999', fontSize: '11px' }}>SAMPLE PREVIEW (dummy data)</div>`}
+    <div class="flex flex-wrap justify-between gap-3 pb-3" style=${{ borderBottom: `2px solid ${ac}`, textAlign: cfg.align === 'center' ? 'center' : 'left', flexDirection: cfg.align === 'center' ? 'column' : 'row', alignItems: cfg.align === 'center' ? 'center' : 'flex-start' }}>
+      <div>${cfg.logo && html`<img src=${cfg.logo} alt="Logo" style=${{ height: (cfg.logoSize || 60) + 'px', maxWidth: '100%', objectFit: 'contain', marginBottom: 4 }} />`}<div style=${{ fontSize: '1.5em', fontWeight: 700, color: ac }}>${cfg.org}</div><div style=${{ whiteSpace: 'pre-line', color: '#444' }}>${cfg.address}</div>
+        ${(cfg.gstin || cfg.phone) && html`<div style=${{ color: '#444' }}>${cfg.gstin ? 'GSTIN: ' + cfg.gstin : ''}${cfg.gstin && cfg.phone ? ' · ' : ''}${cfg.phone ? 'Ph: ' + cfg.phone : ''}</div>`}</div>
+      <div style=${{ fontWeight: 700, letterSpacing: '.08em', fontSize: '1.2em' }}>${cfg.title}</div></div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-0.5 py-3">${meta.map(m => html`<div key=${m[0]} class="flex gap-2"><span class="shrink-0" style=${{ width: '9.5em', color: '#666' }}>${m[0]}</span><span class="font-medium break-words min-w-0">${m[1]}</span></div>`)}</div>
+    ${sections.map(secTable)}
+    ${!sections.length && html`<div class="p-3 text-center" style=${{ color: '#888' }}>No items posted</div>`}
+    <div class="flex justify-end mt-3"><div style=${{ minWidth: '17em' }}>
+      <div class="flex justify-between"><span>Taxable items</span><span class="num">${c.tx.toFixed(2)}</span></div>
+      <div class="flex justify-between"><span>Non-taxable items</span><span class="num">${c.pl.toFixed(2)}</span></div>
+      ${cfg.showTaxSplit && Object.keys(c.byRate).sort((a, b) => a - b).map(r => html`<div key=${r} class="flex justify-between"><span>Tax @ ${r}%</span><span class="num">${c.byRate[r].toFixed(2)}</span></div>`)}
+      <div class="flex justify-between mt-1 pt-1 font-bold" style=${{ borderTop: `2px solid ${ac}`, fontSize: '1.15em' }}><span>Grand Total</span><span class="num">${money(c.total)}</span></div></div></div>
+    <div class="mt-4" style=${{ color: '#555' }}>${cfg.terms}</div>
+    <div class="flex justify-between mt-10 pt-2" style=${{ color: '#444' }}><span style=${{ borderTop: '1px solid #999', paddingTop: 4 }}>${cfg.signL}</span><span style=${{ borderTop: '1px solid #999', paddingTop: 4 }}>${cfg.signR}</span></div>
+    <div class="text-center mt-4" style=${{ color: '#666' }}>${cfg.footer}</div></div>`;
+}
+function infoFor(db, inv) {
+  const stay = inv.stayId && db.stays.find(s => s.id === inv.stayId);
+  const room = stay && db.rooms.find(r => r.id === stay.roomId);
+  return {
+    guest: guestNames(inv), category: inv.category, resident: inv.resident, reference: inv.reference, department: inv.department,
+    company: (stay && stay.company) || inv.company || '', remarks: (stay && stay.remarks) || inv.remarks || '',
+    room: (room ? `${room.no} (${PROPS[room.prop]})` : (inv.roomLabel || '-')) + extraRooms(inv, room), arrive: stay && stay.arrive, depart: stay && stay.depart
+  };
+}
+
+/* ---------- login ---------- */
+function Login({ db, onLogin }) {
+  const [u, setU] = useState(db.users[0].id), [pw, setPw] = useState(''), [err, setErr] = useState('');
+  const defaults = db.users.some(x => (x.name === 'Admin' && x.pw === 'admin123') || (x.name === 'User1' && x.pw === 'user123'));
+  const go = e => { e.preventDefault(); const user = db.users.find(x => x.id === u); if (user && user.pw === pw) onLogin(user); else setErr('Incorrect password. Check the user and try again.'); };
+  return html`<div class="min-h-full flex items-center justify-center p-4" style=${{ background: 'var(--side)' }}>
+    <form onSubmit=${go} class="bg-panel rounded w-full max-w-sm p-6 border border-line">
+      <div class="flex items-center gap-2 mb-1"><${Icon} n="building" size=${22} cls="text-accent" /><span class="text-xl font-semibold">FortuneNEXT</span></div>
+      <div class="text-sm text-muted mb-5">Property Management System</div>
+      <div class="flex flex-col gap-3">
+        <${Field} label="User"><select id="login-user" class=${inp} value=${u} onChange=${e => setU(e.target.value)}>${db.users.map(x => html`<option key=${x.id} value=${x.id}>${x.name} (${x.role === 'admin' ? 'Administrator' : 'User'})</option>`)}</select><//>
+        <${Field} label="Password"><input id="login-pw" type="password" class=${inp} value=${pw} onInput=${e => setPw(e.target.value)} autofocus /><//>
+        ${err && html`<div class="text-sm text-occ">${err}</div>`}
+        <button class=${btnP} type="submit"><${Icon} n="lock" /> Sign in</button>
+        ${defaults && html`<div class="text-xs text-muted border-t border-line pt-3">First launch passwords: Admin / <span class="num">admin123</span>, User1 / <span class="num">user123</span>. Change them under Users & Permissions after signing in as Admin.</div>`}
+      </div></form></div>`;
+}
+
+/* ---------- dashboard ---------- */
+function Dashboard({ db, go }) {
+  const t = today();
+  const rooms = db.rooms, st = id => db.status[id] || 'VC';
+  const counts = { VC: 0, OCC: 0, D: 0, OOO: 0 }; rooms.forEach(r => counts[st(r.id)]++);
+  const sellable = rooms.length - counts.OOO, occPct = sellable ? Math.round(counts.OCC / sellable * 100) : 0;
+  const arrivals = db.stays.filter(s => s.status === 'reserved' && s.arrive === t);
+  const departures = db.stays.filter(s => s.status === 'inhouse' && s.depart <= t);
+  const rev = { Restaurant: 0, Laundry: 0, 'VIP Amenities': 0 }; let revT = 0, open = 0;
+  db.invoices.forEach(inv => { if (inv.status === 'void') return; if (inv.status === 'open') open++;
+    inv.lines.forEach(l => { if (l.date === t) { const v = l.qty * l.rate * (1 + l.tax / 100); rev[l.cat] = (rev[l.cat] || 0) + v; revT += v; } }); });
+  const roomOf = id => db.rooms.find(r => r.id === id);
+  const label = s => { const r = roomOf(s.roomId); return r ? `${r.no} · ${PROPS[r.prop]}` : 'Room not assigned'; };
+  const Stat = ({ k, v, sub, cls = '' }) => html`<div class=${card + ' p-4'}><div class="text-xs uppercase tracking-wide text-muted">${k}</div><div class=${'text-2xl font-semibold mt-1 num ' + cls}>${v}</div>${sub && html`<div class="text-xs text-muted mt-0.5">${sub}</div>`}</div>`;
+  const List = ({ title, rows, empty, act }) => html`<div class=${card}><div class="px-4 py-3 border-b border-line font-semibold flex justify-between"><span>${title}</span><span class="num text-muted">${rows.length}</span></div>
+    ${rows.length ? rows.map(s => html`<div key=${s.id} class="px-4 py-2.5 border-b border-line last:border-0 flex items-center justify-between gap-2">
+      <div class="min-w-0"><div class="font-medium truncate">${s.guest}</div><div class="text-xs text-muted">${label(s)} · ${fmtD(s.arrive)} to ${fmtD(s.depart)}</div></div>
+      <button class=${btnS + ' !h-8'} onClick=${() => go(act)}>Open</button></div>`) : html`<div class="px-4 py-6 text-sm text-muted text-center">${empty}</div>`}</div>`;
+  return html`<div>
+    <${Title} icon="dashboard">Front Office Dashboard<//>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+      <${Stat} k="Occupancy" v=${occPct + '%'} sub=${`${counts.OCC} of ${sellable} sellable rooms`} />
+      <${Stat} k="In-house guests" v=${db.stays.filter(s => s.status === 'inhouse').length} sub="Checked in now" />
+      <${Stat} k="Revenue today" v=${money(revT)} sub="Incl. tax, all open and final invoices" />
+      <${Stat} k="Open invoices" v=${open} sub="Folios still accepting items" />
+    </div>
+    <div class="grid lg:grid-cols-3 gap-3 mb-4">
+      <div class=${card + ' p-4 lg:col-span-2'}>
+        <div class="font-semibold mb-3">Live room status</div>
+        <div class="flex h-3 rounded overflow-hidden mb-3 bg-slate-100">${['VC', 'OCC', 'D', 'OOO'].map(k => html`<div key=${k} style=${{ width: (counts[k] / rooms.length * 100) + '%', background: { VC: 'var(--vc)', OCC: 'var(--occ)', D: 'var(--dirty)', OOO: 'var(--ooo)' }[k] }}></div>`)}</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">${['VC', 'OCC', 'D', 'OOO'].map(k => html`<div key=${k} class=${'rounded border p-2 ' + ST[k].bg + ' ' + ST[k].bd}><div class=${'text-xs ' + ST[k].c}>${ST[k].label}</div><div class="text-xl font-semibold num">${counts[k]}</div></div>`)}</div>
+        <div class="grid sm:grid-cols-3 gap-3">${Object.keys(PROPS).map(p => { const rs = rooms.filter(r => r.prop === p), o = rs.filter(r => st(r.id) === 'OCC').length;
+          return html`<div key=${p} class="text-sm"><div class="flex justify-between mb-1"><span>${PROPS[p]}</span><span class="num text-muted">${o}/${rs.length}</span></div>
+            <div class="h-2 rounded bg-slate-100"><div class="h-2 rounded bg-accent" style=${{ width: (rs.length ? o / rs.length * 100 : 0) + '%' }}></div></div></div>`; })}</div>
+      </div>
+      <div class=${card + ' p-4'}><div class="font-semibold mb-3">Revenue summary, today</div>
+        ${CATS.map(c => html`<div key=${c} class="flex justify-between py-1.5 border-b border-line text-sm"><span>${c}</span><span class="num">${money(rev[c])}</span></div>`)}
+        <div class="flex justify-between pt-2 font-semibold"><span>Total</span><span class="num">${money(revT)}</span></div></div>
+    </div>
+    <div class="grid md:grid-cols-2 gap-3">
+      <${List} title="Check-ins due today" rows=${arrivals} empty="No arrivals due today." act="booking" />
+      <${List} title="Check-outs due today" rows=${departures} empty="No departures due today." act="tape" />
+    </div></div>`;
+}
+
+/* ---------- tape chart ---------- */
+function Tape({ db, save, can, user, toast, view: openInv, go, pre }) {
+  const [view, setView] = useState('board'), [start, setStart] = useState(today()), [sel, setSel] = useState(null), [tgt, setTgt] = useState(''), [mgs, setMgs] = useState([]);
+  const days = useMemo(() => Array.from({ length: 14 }, (_, i) => addDays(start, i)), [start]);
+  useEffect(() => { setMgs([]); }, [sel]);
+  const st = id => db.status[id] || 'VC';
+  const stayFor = (rid, day) => db.stays.find(s => s.roomId === rid && (s.status === 'inhouse' || s.status === 'reserved') && s.arrive <= day && day < s.depart);
+  const cur = id => db.stays.find(s => s.roomId === id && s.status === 'inhouse');
+  const setStatus = (id, v) => { if (!can('roomStatus')) return toast('You do not have permission to change room status.'); if (v !== 'OCC' && cur(id)) return toast('A guest is checked in. Check out or transfer first.'); if (v === 'OCC' && !cur(id)) return toast('Occupied is set by check-in.'); save(d => { d.status[id] = v; }); };
+  const checkout = s => save(d => { const x = d.stays.find(q => q.id === s.id); x.status = 'out'; x.outAt = today(); d.status[x.roomId] = 'D'; delete x.mergedTo;
+    d.invoices.forEach(i => { if (i.stayId === s.id && i.status === 'open') { i.roomLabel = (d.rooms.find(r => r.id === x.roomId) || {}).no; } }); }) || toast('Checked out. Room marked Dirty. Generate the invoice in POS & Billing.');
+  const transfer = s => { if (!tgt) return; save(d => { const x = d.stays.find(q => q.id === s.id); d.status[x.roomId] = 'D'; x.roomId = tgt; d.status[tgt] = 'OCC'; x.moves = (x.moves || 0) + 1; }); setTgt(''); toast('Room transferred. Old room marked Dirty.'); };
+  const mergeRooms = head => {
+    if (!mgs.length) return;
+    save(d => {
+      const h = d.stays.find(x => x.id === head.id);
+      let dst = d.invoices.find(i => i.stayId === h.id && i.status === 'open');
+      mgs.forEach(id => {
+        const src = d.invoices.find(i => i.stayId === id && i.status === 'open');
+        if (src) {
+          if (!dst) { dst = { id: uid(), no: '', stayId: h.id, guest: h.guest, guests: [h.guest], category: h.category, resident: h.resident, reference: h.reference, department: h.department, date: src.date || today(), status: 'open', lines: [], createdBy: user.name }; d.invoices.push(dst); }
+          dst.lines.push(...src.lines); src.lines = []; src.status = 'merged'; src.mergedInto = dst.id;
+        }
+        d.stays.forEach(x => { if (x.id === id || x.mergedTo === id) x.mergedTo = h.id; });
+      });
+      const gs = linkedGuests(d, h.id), rs = d.stays.filter(x => x.mergedTo === h.id).map(x => roomLabelOf(d, x.roomId));
+      d.invoices.forEach(i => { if (i.status === 'open' && i.stayId === h.id) { i.guests = unionG(i.guests || [i.guest], gs); i.rooms = unionG(i.rooms || [], rs); } });
+    });
+    const n = mgs.length; setMgs([]); toast(n + (n === 1 ? ' room' : ' rooms') + ' merged into one folio. New items for all of them post to a single invoice.');
+  };
+  const unmerge = x => {
+    save(d => {
+      const m = d.stays.find(q => q.id === x.id), tid = m.mergedTo; delete m.mergedTo;
+      const rl = roomLabelOf(d, m.roomId), rno = rl.split(' ')[0];
+      d.invoices.forEach(i => { if (i.status === 'open' && i.stayId === tid) {
+        if (i.guests) i.guests = i.guests.filter(n => n !== m.guest || n === i.guest);
+        if (i.rooms && !i.lines.some(l => l.room === rno)) i.rooms = i.rooms.filter(r => r !== rl); } });
+    });
+    toast('Room unmerged. New items for it start a separate invoice.');
+  };
+  const folio = s => {
+    const rn = id => (db.rooms.find(r => r.id === id) || {}).no;
+    const master = s.mergedTo && db.stays.find(x => x.id === s.mergedTo), head = master || s;
+    const members = db.stays.filter(x => x.mergedTo === head.id);
+    const fInv = db.invoices.find(i => i.stayId === head.id && i.status === 'open'), fc = fInv && calc(fInv);
+    const cands = db.stays.filter(x => x.status === 'inhouse' && x.id !== head.id && !x.mergedTo);
+    const cnt = id => db.stays.filter(x => x.mergedTo === id).length;
+    const tog = id => setMgs(p => (p.includes(id) ? p.filter(x => x !== id) : p.concat([id])));
+    return html`<div class="border border-line rounded p-3">
+      <div class="flex items-center justify-between mb-2"><span class="font-semibold flex items-center gap-1.5"><${Icon} n="pos" /> Folio</span><span class="num text-sm text-accent">${fInv ? invNo(fInv) : 'No invoice yet'}</span></div>
+      ${members.length > 0 && html`<div class="mb-2"><div class="text-xs text-muted mb-1">Rooms on this folio</div><div class="flex flex-wrap gap-1.5">
+        <span class="px-2 py-0.5 rounded border border-accent text-xs"><span class="num font-semibold">${rn(head.roomId)}</span> ${head.guest} (main)</span>
+        ${members.map(x => html`<span key=${x.id} class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-line text-xs"><span class="num font-semibold">${rn(x.roomId)}</span> ${x.guest}${can('merge') && html`<button class="text-occ" aria-label=${'Unmerge room ' + rn(x.roomId)} onClick=${() => unmerge(x)}>×</button>`}</span>`)}</div></div>`}
+      ${fInv && guestNames(fInv).includes(',') && html`<div class="text-xs mb-2"><span class="text-muted">Guests on this invoice:</span> ${guestNames(fInv)}</div>`}
+      ${master && html`<div class="text-xs text-muted mb-2">This room is merged into the folio of room ${rn(master.roomId)} (${master.guest}). New items for this room post there.</div>`}
+      ${fInv ? html`<div class="max-h-40 overflow-y-auto text-sm border-y border-line">${fInv.lines.map(l => html`<div key=${l.id} class="flex justify-between gap-2 py-1"><span class="truncate">${l.name} x ${l.qty}</span><span class="num">${(l.qty * l.rate * (1 + l.tax / 100)).toFixed(2)}</span></div>`)}</div>
+        <div class="flex justify-between font-semibold text-sm mt-2"><span>Total (BTC)</span><span class="num">${money(fc.total)}</span></div>` : html`<div class="text-sm text-muted">Nothing posted yet.</div>`}
+      <div class="flex flex-wrap gap-2 mt-3">
+        ${can('bill') && html`<button class=${btnP + ' !h-8'} onClick=${() => { pre(s.id); setSel(null); go('pos'); }}><${Icon} n="plus" /> Post items</button>`}
+        ${fInv && html`<button class=${btnS + ' !h-8'} onClick=${() => openInv(fInv.id)}><${Icon} n="eye" /> View folio</button>`}
+        ${master && can('merge') && html`<button class=${btnS + ' !h-8'} onClick=${() => unmerge(s)}>Unmerge this room</button>`}</div>
+      ${can('merge') && cands.length > 0 && html`<div class="mt-3 border-t border-line pt-3">
+        <div class="text-xs font-medium text-muted mb-1">${members.length ? 'Add more rooms to this folio' : 'Merge other rooms into this folio'}</div>
+        <div class="max-h-40 overflow-y-auto border border-line rounded divide-y divide-line">${cands.map(x => html`<label key=${x.id} class="flex items-center gap-2 px-2 py-1.5 text-sm cursor-pointer">
+          <input type="checkbox" aria-label=${'Merge room ' + rn(x.roomId)} checked=${mgs.includes(x.id)} onChange=${() => tog(x.id)} /><span class="num font-medium w-10">${rn(x.roomId)}</span><span class="truncate">${x.guest}</span>${cnt(x.id) > 0 && html`<span class="text-xs text-muted shrink-0">+${cnt(x.id)} merged</span>`}</label>`)}</div>
+        <div class="flex items-center justify-between gap-2 mt-2"><span class="text-xs text-muted">${mgs.length} selected. Tick as many rooms as needed.</span>
+          <button class=${btnS + ' !h-8'} disabled=${!mgs.length} onClick=${() => mergeRooms(head)}><${Icon} n="merge" /> Merge ${mgs.length ? mgs.length + (mgs.length === 1 ? ' room' : ' rooms') : ''}</button></div></div>`}</div>`;
+  };
+  const room = sel && db.rooms.find(r => r.id === sel);
+  const group = p => db.rooms.filter(r => r.prop === p);
+  const Panel = () => { const s = cur(room.id), up = db.stays.filter(x => x.roomId === room.id && x.status === 'reserved');
+    const free = db.rooms.filter(r => r.id !== room.id && st(r.id) === 'VC' && !cur(r.id));
+    return html`<${Modal} onClose=${() => setSel(null)}>
+      <div class="px-5 py-4 border-b border-line flex items-center justify-between"><div><div class="text-lg font-semibold">Room ${room.no}</div><div class="text-sm text-muted">${PROPS[room.prop]} · ${room.type}</div></div>
+        <button class=${btnS + ' !px-2'} onClick=${() => setSel(null)} aria-label="Close"><${Icon} n="x" /></button></div>
+      <div class="p-5 flex flex-col gap-4">
+        <div><div class="text-xs font-medium text-muted mb-2">Status (click to change)</div><div class="grid grid-cols-2 gap-2">${Object.keys(ST).map(k => html`<button key=${k} onClick=${() => setStatus(room.id, k)}
+          class=${'h-10 rounded border text-sm font-medium ' + ST[k].bg + ' ' + ST[k].c + ' ' + (st(room.id) === k ? ST[k].bd + ' border-2' : 'border-line')}>${ST[k].label}</button>`)}</div></div>
+        ${s ? html`<div class="border border-line rounded p-3"><div class="font-semibold">${s.guest}</div>
+          <div class="text-sm text-muted">${fmtD(s.arrive)} to ${fmtD(s.depart)} · ${s.category} · ${s.resident}</div>
+          ${(s.reference || s.department) && html`<div class="text-sm text-muted">Ref: ${s.reference || '-'} · Dept: ${s.department || '-'}</div>`}
+          <div class="flex flex-wrap gap-2 mt-3">${can('checkout') && html`<button class=${btnD} onClick=${() => checkout(s)}><${Icon} n="out" /> Check-out</button>`}</div>
+          ${can('transfer') && html`<div class="flex gap-2 mt-3"><select id="tr-target" class=${inp} value=${tgt} onChange=${e => setTgt(e.target.value)}><option value="">Transfer to vacant clean room…</option>
+            ${free.map(r => html`<option key=${r.id} value=${r.id}>${r.no} · ${PROPS[r.prop]} · ${r.type}</option>`)}</select>
+            <button class=${btnS} disabled=${!tgt} onClick=${() => transfer(s)}><${Icon} n="swap" /> Transfer</button></div>`}</div>`
+          : html`<div class="text-sm text-muted">No guest in this room.</div>`}
+        ${s && folio(s)}
+        ${up.length > 0 && html`<div><div class="text-xs font-medium text-muted mb-1">Upcoming reservations</div>${up.map(u => html`<div key=${u.id} class="text-sm py-1">${u.guest} · ${fmtD(u.arrive)} to ${fmtD(u.depart)}</div>`)}</div>`}
+      </div><//>`; };
+  return html`<div>
+    <${Title} icon="tape" right=${html`<div class="flex rounded border border-line overflow-hidden">${[['board', 'Status board'], ['tape', '14-day tape']].map(v => html`<button key=${v[0]} class=${'h-9 px-3 text-sm ' + (view === v[0] ? 'bg-accent text-white' : 'bg-white')} onClick=${() => setView(v[0])}>${v[1]}</button>`)}</div>`}>Room Tape Chart<//>
+    <div class="flex flex-wrap gap-2 mb-3">${Object.keys(ST).map(k => html`<span key=${k} class=${'inline-flex items-center gap-1.5 px-2 py-1 rounded border text-xs ' + ST[k].bg + ' ' + ST[k].c + ' ' + ST[k].bd}>${ST[k].label}<b class="num">${db.rooms.filter(r => st(r.id) === k).length}</b></span>`)}</div>
+    ${view === 'board' ? Object.keys(PROPS).map(p => html`<div key=${p} class=${card + ' mb-4'}><div class="px-4 py-2.5 border-b border-line font-semibold flex justify-between"><span>${PROPS[p]}</span><span class="text-muted num text-sm">${group(p).length} rooms</span></div>
+      <div class="p-3 grid gap-2" style=${{ gridTemplateColumns: 'repeat(auto-fill,minmax(92px,1fr))' }}>${group(p).map(r => { const s = cur(r.id), up = db.stays.some(x => x.roomId === r.id && x.status === 'reserved' && x.arrive === today());
+        return html`<button key=${r.id} onClick=${() => setSel(r.id)} class=${'text-left rounded border p-2 hover:shadow ' + ST[st(r.id)].bg + ' ' + ST[st(r.id)].bd}>
+          <div class="flex items-center justify-between"><span class="num font-semibold text-base">${r.no}</span>${up && html`<span title="Arrival today" class="w-2 h-2 rounded-full bg-accent"></span>`}</div>
+          <div class=${'text-[11px] ' + ST[st(r.id)].c}>${ST[st(r.id)].label}</div><div class="text-[11px] text-muted truncate">${s ? s.guest : r.type}</div></button>`; })}</div></div>`)
+    : html`<div><div class="flex items-center gap-2 mb-3"><button class=${btnS} onClick=${() => setStart(addDays(start, -7))}>‹ Week</button><input id="tape-start" type="date" class=${inp + ' !w-40'} value=${start} onChange=${e => e.target.value && setStart(e.target.value)} /><button class=${btnS} onClick=${() => setStart(addDays(start, 7))}>Week ›</button><button class=${btnS} onClick=${() => setStart(today())}>Today</button></div>
+      <div class=${card + ' scroll-x'} style=${{ maxHeight: '70vh', overflowY: 'auto' }}><table class="border-collapse text-xs">
+        <thead><tr><th class=${th + ' sticky left-0 top-0 z-20'} style=${{ minWidth: 120 }}>Room</th>${days.map(d => html`<th key=${d} class=${th + ' sticky top-0 z-10 text-center !px-1 ' + (d === today() ? '!bg-accent !text-white' : '')} style=${{ minWidth: 40 }}>${d.slice(8)}<div class="font-normal normal-case">${new Date(d + 'T00:00:00').toLocaleString('en', { month: 'short' })}</div></th>`)}</tr></thead>
+        <tbody>${Object.keys(PROPS).map(p => [html`<tr key=${p}><td colspan=${15} class="px-3 py-1.5 bg-slate-100 font-semibold text-ink sticky left-0">${PROPS[p]}</td></tr>`].concat(group(p).map(r => html`<tr key=${r.id}>
+          <td class="px-3 py-1 border-b border-line bg-white sticky left-0 z-[5] cursor-pointer" onClick=${() => setSel(r.id)}><span class="num font-semibold">${r.no}</span> <span class="text-muted">${r.type}</span></td>
+          ${days.map(d => { const s = stayFor(r.id, d), o = st(r.id) === 'OOO' && d === today();
+            return html`<td key=${d} onClick=${() => setSel(r.id)} title=${s ? s.guest : ''} class=${'border-b border-l border-line h-7 cursor-pointer ' + (s ? (s.status === 'inhouse' ? 'bg-occ' : 'bg-accent') : (st(r.id) === 'OOO' ? 'ooo-hatch' : ''))}></td>`; })}</tr>`)))}</tbody></table></div>
+      <div class="text-xs text-muted mt-2 flex gap-4"><span><span class="inline-block w-3 h-3 bg-occ align-middle mr-1"></span>In-house</span><span><span class="inline-block w-3 h-3 bg-accent align-middle mr-1"></span>Reserved</span></div></div>`}
+    ${room && html`<${Panel} />`}</div>`;
+}
+
+/* ---------- reservation & check-in ---------- */
+function DeptSelect({ id, db, value, onChange }) {
+  const list = db.depts || [], opts = value && !list.includes(value) ? list.concat([value]) : list;
+  return html`<select id=${id} class=${inp} value=${value} onChange=${e => onChange(e.target.value)}><option value="">${list.length ? 'Select department' : 'No departments yet'}</option>${opts.map(o => html`<option key=${o} value=${o}>${o}</option>`)}</select>`;
+}
+function RefSelect({ id, db, value, onChange }) {
+  const list = db.refs || [], opts = value && !list.includes(value) ? list.concat([value]) : list;
+  return html`<select id=${id} class=${inp} value=${value} onChange=${e => onChange(e.target.value)}><option value="">${list.length ? 'Select reference' : 'No references yet'}</option>${opts.map(o => html`<option key=${o} value=${o}>${o}</option>`)}</select>`;
+}
+const REMARK_OPTS = ['BTC', 'Self', 'BTC A-La-Carte(Self)'];
+const blank = () => ({ guest: '', phone: '', category: 'Employee', resident: 'Resident', company: '', reference: '', department: '', arrive: today(), depart: addDays(today(), 1), pax: 1, type: 'Standard', roomId: '', remarks: '' });
+function Booking({ db, save, can, toast }) {
+  const [f, setF] = useState(blank()), [q, setQ] = useState(''), [tab, setTab] = useState('upcoming'), [editId, setEditId] = useState(null), [saveG, setSaveG] = useState(true);
+  const set = (k, v) => setF(p => ({ ...p, [k]: v }));
+  const editing = editId ? db.stays.find(x => x.id === editId) : null, locked = !!editing && editing.status === 'inhouse';
+  const guests = db.guests || [];
+  const pickGuest = v => { const g = guests.find(x => x.name.toLowerCase() === v.trim().toLowerCase()); setF(p => g ? ({ ...p, guest: v, phone: g.phone || '', company: g.company || '', category: g.category || p.category, resident: g.resident || p.resident }) : ({ ...p, guest: v })); };
+  const upsertGuest = (d, x) => { d.guests = d.guests || []; const k = d.guests.find(g => g.name.toLowerCase() === x.guest.toLowerCase() && (g.phone || '') === (x.phone || '')) || d.guests.find(g => g.name.toLowerCase() === x.guest.toLowerCase());
+    const rec = { name: x.guest, phone: x.phone, company: x.company, category: x.category, resident: x.resident }; if (k) Object.assign(k, rec); else d.guests.push({ id: uid(), ...rec }); };
+  const startEdit = s => { setEditId(s.id); setF({ guest: s.guest, phone: s.phone || '', category: s.category, resident: s.resident, company: s.company || '', reference: s.reference || '', department: s.department || '', arrive: s.arrive, depart: s.depart, pax: s.pax || 1, type: s.type || 'Standard', roomId: s.roomId || '', remarks: s.remarks || '' }); window.scrollTo && window.scrollTo(0, 0); };
+  const stopEdit = () => { setEditId(null); setF(blank()); };
+  const st = id => db.status[id] || 'VC';
+  const avail = db.rooms.filter(r => r.type === f.type && st(r.id) !== 'OOO' && !db.stays.some(s => s.id !== editId && s.roomId === r.id && (s.status === 'inhouse' || s.status === 'reserved') && overlaps(f.arrive, f.depart, s.arrive, s.depart)));
+  const valid = f.guest.trim() && f.arrive && f.depart > f.arrive;
+  const create = checkin => {
+    if (!valid) return toast('Enter the guest name and a departure date after arrival.');
+    if (checkin && !f.roomId) return toast('Assign a room to check in.');
+    if (checkin && st(f.roomId) !== 'VC') return toast('Room must be Vacant Clean to check in.');
+    if (checkin && f.arrive !== today()) return toast('Check-in is allowed on the arrival date only. Set arrival to today.');
+    const id = uid(); save(d => { d.stays.push({ id, ...f, guest: f.guest.trim(), status: checkin ? 'inhouse' : 'reserved', created: today() }); if (checkin) d.status[f.roomId] = 'OCC'; if (saveG) upsertGuest(d, { ...f, guest: f.guest.trim() }); });
+    toast(checkin ? 'Guest checked in.' : 'Reservation saved.'); setF(blank());
+  };
+  const update = () => {
+    if (!valid) return toast('Enter the guest name and a departure date after arrival.');
+    if (!locked && f.roomId && !avail.some(r => r.id === f.roomId)) return toast('That room is not available for these dates and type. Pick another room.');
+    save(d => { const x = d.stays.find(q2 => q2.id === editId), oldName = x.guest;
+      Object.assign(x, { guest: f.guest.trim(), phone: f.phone, category: f.category, resident: f.resident, company: f.company, reference: f.reference, department: f.department, depart: f.depart, pax: f.pax, remarks: f.remarks });
+      if (!locked) Object.assign(x, { arrive: f.arrive, type: f.type, roomId: f.roomId });
+      d.invoices.forEach(i => { if ((i.stayId === x.id) && i.status === 'open') { if (i.guests) i.guests = i.guests.map(n => (n === oldName ? x.guest : n)); Object.assign(i, { guest: x.guest, category: x.category, resident: x.resident, reference: x.reference, department: x.department, company: x.company, remarks: x.remarks }); } });
+      if (saveG) upsertGuest(d, { ...f, guest: f.guest.trim() }); });
+    toast('Reservation updated.'); stopEdit();
+  };
+  const checkIn = s => { if (!s.roomId) return toast('Assign a room first.'); if (st(s.roomId) !== 'VC') return toast('Room ' + db.rooms.find(r => r.id === s.roomId).no + ' is not Vacant Clean.');
+    save(d => { d.stays.find(x => x.id === s.id).status = 'inhouse'; d.status[s.roomId] = 'OCC'; }); toast('Guest checked in.'); };
+  const assign = (s, rid) => save(d => { d.stays.find(x => x.id === s.id).roomId = rid; });
+  const cancel = s => save(d => { d.stays.find(x => x.id === s.id).status = 'cancelled'; });
+  const rows = db.stays.filter(s => (tab === 'upcoming' ? s.status === 'reserved' : tab === 'inhouse' ? s.status === 'inhouse' : s.status === 'out' || s.status === 'cancelled') && (!q || (s.guest + ' ' + s.reference + ' ' + s.department).toLowerCase().includes(q.toLowerCase())));
+  const rn = id => { const r = db.rooms.find(x => x.id === id); return r ? `${r.no} · ${PROPS[r.prop]}` : 'Unassigned'; };
+  return html`<div>
+    <${Title} icon="booking">Guest Reservation & Check-In<//>
+    <div class="grid xl:grid-cols-5 gap-4">
+      ${can('reservation') ? html`<div class=${card + ' p-4 xl:col-span-2'}><div class="font-semibold mb-3 flex items-center justify-between gap-2"><span>${editing ? 'Edit reservation: ' + editing.guest : 'New booking'}</span>${editing && html`<button class=${btnS + ' !h-8'} onClick=${stopEdit}>Cancel edit</button>`}</div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <${Field} label=${`Guest name * ${guests.length ? '(type to pick a saved guest)' : ''}`} cls="sm:col-span-2"><input id="bk-guest" list="bk-guests" autocomplete="off" class=${inp} value=${f.guest} onInput=${e => pickGuest(e.target.value)} /><datalist id="bk-guests">${guests.map(g => html`<option key=${g.id} value=${g.name}>${g.phone || g.company || ''}</option>`)}</datalist><//>
+          <${Field} label="Phone"><input id="bk-phone" class=${inp} value=${f.phone} onInput=${e => set('phone', e.target.value)} /><//>
+          <${Field} label="Company / organisation"><input id="bk-company" class=${inp} value=${f.company} onInput=${e => set('company', e.target.value)} /><//>
+          <${Field} label="Guest category"><select id="bk-cat" class=${inp} value=${f.category} onChange=${e => set('category', e.target.value)}>${GUEST_CATS.map(c => html`<option key=${c}>${c}</option>`)}</select><//>
+          <${Field} label="Resident / Non-resident"><select id="bk-res" class=${inp} value=${f.resident} onChange=${e => set('resident', e.target.value)}><option>Resident</option><option>Non-Resident</option></select><//>
+          <${Field} label="Reference"><${RefSelect} id="bk-ref" db=${db} value=${f.reference} onChange=${v => set('reference', v)} /><//>
+          <${Field} label="Department"><${DeptSelect} id="bk-dept" db=${db} value=${f.department} onChange=${v => set('department', v)} /><//>
+          <${Field} label="Arrival *"><input id="bk-arr" type="date" disabled=${locked} class=${inp} value=${f.arrive} onChange=${e => set('arrive', e.target.value)} /><//>
+          <${Field} label=${`Departure * (${valid ? nights(f.arrive, f.depart) : 0} night)`}><input id="bk-dep" type="date" class=${inp} value=${f.depart} min=${addDays(f.arrive, 1)} onChange=${e => set('depart', e.target.value)} /><//>
+          <${Field} label="Room type"><select id="bk-type" disabled=${locked} class=${inp} value=${f.type} onChange=${e => setF(p => ({ ...p, type: e.target.value, roomId: '' }))}>${TYPES.map(t => html`<option key=${t}>${t}</option>`)}</select><//>
+          <${Field} label="Guests (pax)"><input id="bk-pax" type="number" min="1" class=${inp} value=${f.pax} onInput=${e => set('pax', +e.target.value || 1)} /><//>
+          <${Field} label=${`Assign room (${avail.length} available)`} cls="sm:col-span-2"><select id="bk-room" disabled=${locked} class=${inp} value=${f.roomId} onChange=${e => set('roomId', e.target.value)}><option value="">Assign later</option>
+            ${(locked ? db.rooms.filter(r => r.id === f.roomId) : avail).map(r => html`<option key=${r.id} value=${r.id}>${r.no} · ${PROPS[r.prop]} · ${ST[st(r.id)].label}</option>`)}</select><//>
+          <${Field} label="Remarks" cls="sm:col-span-2"><select id="bk-rem" class=${inp} value=${f.remarks} onChange=${e => set('remarks', e.target.value)}><option value="">Select remarks</option>${(f.remarks && !REMARK_OPTS.includes(f.remarks) ? REMARK_OPTS.concat([f.remarks]) : REMARK_OPTS).map(o => html`<option key=${o} value=${o}>${o}</option>`)}</select><//>
+        </div>
+        <label class="flex items-center gap-2 text-sm mt-3"><input id="bk-saveg" type="checkbox" checked=${saveG} onChange=${e => setSaveG(e.target.checked)} /> Save guest details to the guest master for future bookings</label>
+        ${!(db.depts || []).length && html`<div class="text-xs text-muted mt-2">The Department list is empty. An administrator adds departments under Settings, then Departments.</div>`}
+        ${!(db.refs || []).length && html`<div class="text-xs text-muted mt-2">The Reference list is empty. An administrator adds references under Settings, then References.</div>`}
+        ${locked && html`<div class="text-xs text-muted mt-2">This guest is checked in. Arrival, room type and room are locked here. Use Transfer in the Tape Chart to change room.</div>`}
+        <div class="flex flex-wrap gap-2 mt-4">${editing ? html`<button class=${btnP} onClick=${update}><${Icon} n="check" /> Update reservation</button><button class=${btnS} onClick=${stopEdit}>Cancel</button>` : html`<button class=${btnS} onClick=${() => create(false)}><${Icon} n="booking" /> Save reservation</button>
+          ${can('checkin') && html`<button class=${btnP} onClick=${() => create(true)}><${Icon} n="check" /> Save & check-in now</button>`}`}</div></div>`
+      : html`<div class=${card + ' p-4 xl:col-span-2 text-muted'}>Your role cannot create reservations.</div>`}
+      <div class=${card + ' xl:col-span-3 min-w-0'}>
+        <div class="p-3 border-b border-line flex flex-wrap gap-2 items-center justify-between">
+          <div class="flex rounded border border-line overflow-hidden">${[['upcoming', 'Reserved'], ['inhouse', 'In-house'], ['past', 'Past']].map(v => html`<button key=${v[0]} class=${'h-9 px-3 text-sm ' + (tab === v[0] ? 'bg-accent text-white' : 'bg-white')} onClick=${() => setTab(v[0])}>${v[1]}</button>`)}</div>
+          <div class="relative"><input id="bk-search" class=${inp + ' !w-52 pl-8'} placeholder="Search guest, ref, dept" value=${q} onInput=${e => setQ(e.target.value)} /><${Icon} n="search" cls="absolute left-2.5 top-2.5 text-muted" /></div></div>
+        ${rows.length ? html`<div class="scroll-x"><table class="w-full text-sm"><thead><tr><th class=${th}>Guest</th><th class=${th}>Stay</th><th class=${th}>Room</th><th class=${th}>Reference / Dept</th><th class=${th}></th></tr></thead>
+          <tbody>${rows.map(s => html`<tr key=${s.id}><td class=${td}><div class="font-medium">${s.guest}</div><div class="text-xs text-muted">${s.category} · ${s.resident}${s.company ? ' · ' + s.company : ''}</div></td>
+            <td class=${td + ' num whitespace-nowrap'}>${fmtD(s.arrive)}<br/>${fmtD(s.depart)}</td>
+            <td class=${td}>${s.status === 'reserved' ? html`<select class=${inp + ' !h-8 !w-44'} value=${s.roomId} onChange=${e => assign(s, e.target.value)}><option value="">Unassigned</option>
+              ${db.rooms.filter(r => r.id === s.roomId || (r.type === s.type && st(r.id) !== 'OOO' && !db.stays.some(x => x.id !== s.id && x.roomId === r.id && (x.status === 'inhouse' || x.status === 'reserved') && overlaps(s.arrive, s.depart, x.arrive, x.depart)))).map(r => html`<option key=${r.id} value=${r.id}>${r.no} · ${PROPS[r.prop]}</option>`)}</select>` : rn(s.roomId)}</td>
+            <td class=${td}><div>${s.reference || '-'}</div><div class="text-xs text-muted">${s.department || '-'}</div></td>
+            <td class=${td + ' text-right whitespace-nowrap'}>${s.status === 'reserved' && html`${can('checkin') && html`<button class=${btnP + ' !h-8'} onClick=${() => checkIn(s)}>Check-in</button> `}${can('reservation') && html`<button class=${btnS + ' !h-8'} onClick=${() => startEdit(s)}><${Icon} n="pencil" /> Edit</button> <button class=${btnS + ' !h-8'} onClick=${() => cancel(s)}>Cancel</button>`}`}
+              ${s.status === 'inhouse' && html`${can('reservation') && html`<button class=${btnS + ' !h-8'} onClick=${() => startEdit(s)}><${Icon} n="pencil" /> Edit</button> `}<span class="text-xs text-muted">Check-out from Tape Chart</span>`}${s.status === 'cancelled' && html`<span class="text-xs text-muted">Cancelled</span>`}</td></tr>`)}</tbody></table></div>`
+        : html`<${Empty} icon="bed" title="Nothing here yet" text=${tab === 'upcoming' ? 'Create a booking on the left. Reservations appear here until check-in.' : 'No matching records.'} />`}
+      </div></div></div>`;
+}
+
+/* ---------- POS & billing ---------- */
+function POS({ db, save, can, user, toast, view, preset }) {
+  const [mode, setMode] = useState('room'), [stayId, setStayId] = useState(preset || ''), [dId, setDId] = useState(''), [cat, setCat] = useState('Restaurant'), [sub, setSub] = useState('All'), [parcel, setParcel] = useState({ amt: '', tax: 0 }), [billDate, setBillDate] = useState(today()), [q, setQ] = useState(''), [qty, setQty] = useState(1);
+  const [dform, setDform] = useState({ guest: '', category: 'Employee', resident: 'Resident', reference: '', department: '', company: '', remarks: '' }), [show, setShow] = useState(false);
+  const inhouse = db.stays.filter(s => s.status === 'inhouse' || (s.status === 'out' && db.invoices.some(i => i.stayId === s.id && i.status === 'open')));
+  const stay = inhouse.find(s => s.id === stayId), eff = stay && stay.mergedTo ? stay.mergedTo : stayId;
+  const inv = mode === 'room' ? db.invoices.find(i => i.stayId === eff && i.status === 'open') : db.invoices.find(i => i.id === dId && i.status === 'open');
+  const openDirect = db.invoices.filter(i => !i.stayId && i.status === 'open');
+  const roomNo = id => (db.rooms.find(r => r.id === id) || {}).no || '';
+  const effDate = user.role === 'admin' && billDate && billDate <= today() ? billDate : today();
+  const add = item => {
+    if (!can('bill')) return toast('You do not have permission to bill.');
+    if (mode === 'room' && !stay) return toast('Select an in-house room first.');
+    if (mode === 'direct' && !dId) return toast('Create or select a direct bill first.');
+    save(d => {
+      const own = d.stays.find(x => x.id === stayId), effId = own && own.mergedTo ? own.mergedTo : stayId;
+      let i = mode === 'room' ? d.invoices.find(x => x.stayId === effId && x.status === 'open') : d.invoices.find(x => x.id === dId);
+      if (!i) { const s = d.stays.find(x => x.id === effId);
+        i = { id: uid(), no: '', stayId: effId, guest: s.guest, guests: linkedGuests(d, effId), category: s.category, resident: s.resident, reference: s.reference, department: s.department, date: effDate, status: 'open', lines: [], createdBy: user.name }; d.invoices.push(i); }
+      const rate = item.rate, ex = i.lines.find(l => l.itemId === item.id && l.rate === rate && l.date === effDate);
+      if (ex) ex.qty += qty; else i.lines.push({ id: uid(), itemId: item.id, code: item.code, name: item.name, cat: item.cat, meal: item.meal, qty, rate, tax: item.tax, date: effDate, room: mode === 'room' ? roomNo(d.stays.find(x => x.id === stayId).roomId) : '' });
+    }); setQty(1);
+  };
+  const upd = (lid, fn) => save(d => { const i = d.invoices.find(x => x.id === inv.id); const l = i.lines.find(x => x.id === lid); fn(l, i); if (l.qty < 1) i.lines = i.lines.filter(x => x.id !== lid); });
+  const addParcel = () => { const a = +parcel.amt; if (!(a > 0)) return toast('Enter the parcel charge amount.');
+    add({ id: 'parcel', code: 'PARCEL', name: 'Parcel Charges', cat: 'Restaurant', meal: 'None', rate: a, tax: Math.max(0, +parcel.tax || 0) }); setParcel({ amt: '', tax: parcel.tax }); };
+  const FOOD_SUBS = ['All', 'Breakfast', 'Lunch', 'Dinner', 'A-La-Carte', 'MRP Item'];
+  const subOk = i => cat !== 'Restaurant' || sub === 'All' || i.meal === sub;
+  const items = db.items.filter(i => i.cat === cat && i.active !== false && subOk(i) && (!q || (i.name + i.code).toLowerCase().includes(q.toLowerCase())));
+  const c = inv ? calc(inv) : null;
+  const finalize = () => {
+    if (!inv.lines.length) return toast('Add items before generating the invoice.');
+    const made = [];
+    save(d => {
+      const i = d.invoices.find(x => x.id === inv.id), cats = CATS.filter(k => i.lines.some(l => l.cat === k)), other = i.lines.filter(l => !CATS.includes(l.cat));
+      const all = i.lines.slice(), room = i.stayId ? roomNo(d.stays.find(x => x.id === i.stayId).roomId) : '';
+      const fin = (x, cat, lines) => { x.lines = lines; x.cat = cat; x.no = nextInvNo(d, cat); x.status = 'final'; x.finalDate = effDate; x.date = effDate; if (x.stayId) x.roomLabel = room; made.push(x.no); };
+      const groups = cats.map(k => [k, all.filter(l => l.cat === k)]); if (other.length) groups.push([other[0].cat, other]);
+      groups.forEach((g, n) => { if (n === 0) fin(i, g[0], g[1]); else { const c2 = JSON.parse(JSON.stringify(i)); c2.id = uid(); c2.no = ''; d.invoices.push(c2); fin(c2, g[0], g[1]); } });
+    });
+    view(inv.id); setDId(''); toast(made.length > 1 ? made.length + ' invoices generated: ' + made.join(', ') + '.' : 'Invoice generated: ' + made[0] + '.'); };
+  const makeDirect = () => { if (!dform.guest.trim()) return toast('Enter the guest or party name.'); const id = uid();
+    save(d => { d.invoices.push({ id, no: '', stayId: '', roomLabel: 'Direct bill', ...dform, guest: dform.guest.trim(), date: effDate, status: 'open', lines: [], createdBy: user.name }); }); setDId(id); setShow(false); setDform({ guest: '', category: 'Employee', resident: 'Resident', reference: '', department: '', company: '', remarks: '' }); };
+  const catIcon = { Restaurant: 'food', Laundry: 'shirt', 'VIP Amenities': 'gift' };
+  return html`<div>
+    <${Title} icon="pos">POS & Billing<//>
+    ${user.role === 'admin' && html`<div class="flex flex-wrap items-end gap-3 mb-3 p-3 rounded border border-line bg-white"><${Field} label="Bill date (administrator only)" cls="w-44"><input id="pos-date" type="date" max=${today()} class=${inp} value=${billDate} onChange=${e => setBillDate(e.target.value || today())} /><//>
+      ${effDate !== today() ? html`<div class="text-sm text-dirty font-medium pb-2">Back-dated billing: new items and the generated invoice will carry ${fmtD(effDate)}.</div>` : html`<div class="text-xs text-muted pb-2">Leave as today for normal billing. Pick an earlier date to post a missed bill.</div>`}</div>`}
+    <div class="flex rounded border border-line overflow-hidden w-fit mb-4">${[['room', 'Room Post'], ['direct', 'Direct bill']].map(v => html`<button key=${v[0]} class=${'h-9 px-4 text-sm font-medium ' + (mode === v[0] ? 'bg-accent text-white' : 'bg-white')} onClick=${() => setMode(v[0])}>${v[1]}</button>`)}</div>
+    <div class="grid xl:grid-cols-5 gap-4">
+      <div class="xl:col-span-3 flex flex-col gap-3 min-w-0">
+        <div class=${card + ' p-3'}>${mode === 'room' ? html`<${Field} label="Post to room (in-house guests and pending invoices)"><select id="pos-room" class=${inp} value=${stayId} onChange=${e => setStayId(e.target.value)}><option value="">Select room…</option>
+            ${inhouse.map(s => html`<option key=${s.id} value=${s.id}>Room ${roomNo(s.roomId)} · ${s.guest}${s.reference ? ' · ' + s.reference : ''}${s.mergedTo ? ' (merged folio)' : ''}${s.status === 'out' ? ' (checked out, invoice pending)' : ''}</option>`)}</select><//>
+          ${!inhouse.length && html`<div class="text-xs text-muted mt-2">No guests are checked in. Check a guest in under Reservation & Check-In to post to a room.</div>`}`
+        : html`<div class="flex flex-wrap gap-2 items-end"><${Field} label="Open direct bill" cls="flex-1 min-w-[200px]"><select id="pos-direct" class=${inp} value=${dId} onChange=${e => setDId(e.target.value)}><option value="">Select…</option>${openDirect.map(i => html`<option key=${i.id} value=${i.id}>${invNo(i)} · ${i.guest}</option>`)}</select><//>
+          <button class=${btnS} onClick=${() => setShow(!show)}><${Icon} n="plus" /> New direct bill</button></div>
+          ${show && html`<div class="grid sm:grid-cols-2 gap-2 mt-3"><${Field} label="Guest / party name"><input id="dr-guest" class=${inp} value=${dform.guest} onInput=${e => setDform({ ...dform, guest: e.target.value })} /><//>
+            <${Field} label="Category"><select id="dr-cat" class=${inp} value=${dform.category} onChange=${e => setDform({ ...dform, category: e.target.value })}>${GUEST_CATS.map(c => html`<option key=${c}>${c}</option>`)}</select><//>
+            <${Field} label="Reference"><${RefSelect} id="dr-ref" db=${db} value=${dform.reference} onChange=${v => setDform({ ...dform, reference: v })} /><//>
+            <${Field} label="Department"><${DeptSelect} id="dr-dept" db=${db} value=${dform.department} onChange=${v => setDform({ ...dform, department: v })} /><//>
+            <${Field} label="Resident status"><select id="dr-res" class=${inp} value=${dform.resident} onChange=${e => setDform({ ...dform, resident: e.target.value })}><option>Resident</option><option>Non-Resident</option></select><//>
+            <${Field} label="Company"><input id="dr-company" class=${inp} value=${dform.company} onInput=${e => setDform({ ...dform, company: e.target.value })} /><//>
+            <${Field} label="Remarks"><input id="dr-remarks" class=${inp} value=${dform.remarks} onInput=${e => setDform({ ...dform, remarks: e.target.value })} /><//>
+            <div class="flex items-end"><button class=${btnP} onClick=${makeDirect}>Create bill</button></div></div>`}`}
+          <div class="text-xs text-muted mt-2">Payment mode: BTC (Bill To Company) for all invoices.</div></div>
+        <div class=${card}>
+          <div class="p-3 border-b border-line flex flex-wrap gap-2 items-center">
+            ${CATS.map(k => html`<button key=${k} class=${btn + ' ' + (cat === k ? 'bg-accent text-white' : 'border border-line bg-white')} onClick=${() => setCat(k)}><${Icon} n=${catIcon[k]} /> ${catLabel(k)}</button>`)}
+            <div class="relative ml-auto"><input id="pos-search" class=${inp + ' !w-44 pl-8'} placeholder="Search item" value=${q} onInput=${e => setQ(e.target.value)} /><${Icon} n="search" cls="absolute left-2.5 top-2.5 text-muted" /></div>
+            <label class="flex items-center gap-1.5 text-sm">Qty<input id="pos-qty" type="number" min="1" class=${inp + ' !w-16'} value=${qty} onInput=${e => setQty(Math.max(1, +e.target.value || 1))} /></label></div>
+          ${cat === 'Restaurant' && html`<div class="px-3 pt-3 flex flex-wrap gap-1.5" role="group" aria-label="Food category">${FOOD_SUBS.map(f => html`<button key=${f} onClick=${() => setSub(f)} class=${'h-8 px-3 rounded-full text-xs font-medium border ' + (sub === f ? 'bg-ink text-white border-ink' : 'bg-white border-line text-muted hover:text-ink')} style=${sub === f ? { background: 'var(--ink)' } : {}}>${f}</button>`)}</div>`}
+          ${cat === 'Restaurant' && html`<div class="mx-3 mt-3 p-3 border border-dashed border-line rounded flex flex-wrap items-end gap-3"><div class="w-full text-sm font-medium">Parcel Charges <span class="text-xs font-normal text-muted">(type the amount; uses the Qty above)</span></div>
+            <${Field} label="Amount (₹)" cls="w-36"><input id="pos-parcel" type="number" min="0" class=${inp} value=${parcel.amt} onInput=${e => setParcel({ ...parcel, amt: e.target.value })} onKeyDown=${e => { if (e.key === 'Enter') addParcel(); }} /><//>
+            <${Field} label="Tax %" cls="w-24"><input id="pos-parcel-tax" type="number" min="0" class=${inp} value=${parcel.tax} onInput=${e => setParcel({ ...parcel, tax: e.target.value })} /><//>
+            <button class=${btnP} onClick=${addParcel}><${Icon} n="plus" /> Add parcel charge</button></div>`}
+          <div class="p-3 grid gap-2" style=${{ gridTemplateColumns: 'repeat(auto-fill,minmax(160px,1fr))' }}>
+            ${items.map(i => html`<button key=${i.id} onClick=${() => add(i)} class="text-left border border-line rounded p-2.5 hover:border-accent hover:bg-slate-50"><div class="font-medium text-sm leading-tight">${i.name}</div>
+              <div class="flex justify-between mt-1 text-xs text-muted"><span class="num">${i.code}</span><span class="num text-ink">${money(i.rate)}</span></div>
+              <div class="text-[11px] text-muted">${i.tax > 0 ? 'Tax ' + i.tax + '%' : 'No tax'}${i.meal !== 'None' ? ' · ' + i.meal : ''}</div></button>`)}
+          </div>
+          ${!items.length && html`<${Empty} icon=${catIcon[cat]} title=${db.items.length ? 'No matching items' : 'No items in the item master yet'} text=${db.items.length ? 'Try another category or search.' : (user.role === 'admin' ? 'Open Settings, then Item Master, and add restaurant, laundry and VIP amenity items.' : 'Ask an administrator to add items in Settings.')} />`}
+        </div></div>
+      <div class=${card + ' xl:col-span-2 min-w-0 self-start'}>
+        <div class="px-4 py-3 border-b border-line"><div class="flex justify-between items-center"><span class="font-semibold">Current invoice</span>${inv && html`<span class="num text-sm text-accent font-semibold">${invNo(inv)}</span>`}</div>
+          <div class="text-sm text-muted">${inv ? `${guestNames(inv)}${stay ? ' · Room ' + roomNo(stay.roomId) + (stay.mergedTo ? ' (merged folio)' : '') : ''}` : (mode === 'room' && stay ? `${stay.guest} · Room ${roomNo(stay.roomId)}. The invoice number is issued when you generate the invoice.` : 'Select a room to start posting.')}</div></div>
+        ${inv && c ? html`<div>
+          <div class="scroll-x"><table class="w-full text-sm"><thead><tr><th class=${th}>Item</th><th class=${th + ' text-right'}>Qty</th><th class=${th + ' text-right'}>Rate</th><th class=${th + ' text-right'}>Amount</th><th class=${th}></th></tr></thead>
+          <tbody>${inv.lines.map(l => html`<tr key=${l.id}><td class=${td}><div>${l.name}</div><div class="text-xs text-muted">${l.cat}${l.tax ? ' · tax ' + l.tax + '%' : ''}</div></td>
+            <td class=${td + ' text-right'}>${can('editLines') ? html`<span class="inline-flex items-center gap-1"><button class="w-6 h-6 border border-line rounded" onClick=${() => upd(l.id, x => { x.qty--; })} aria-label="Decrease">-</button><span class="num w-6 text-center">${l.qty}</span><button class="w-6 h-6 border border-line rounded" onClick=${() => upd(l.id, x => { x.qty++; })} aria-label="Increase">+</button></span>` : html`<span class="num">${l.qty}</span>`}</td>
+            <td class=${td + ' text-right num'}>${can('price') ? html`<input aria-label="Rate" class=${inp + ' !h-8 !w-20 text-right num'} type="number" min="0" value=${l.rate} onInput=${e => upd(l.id, x => { x.rate = Math.max(0, +e.target.value || 0); })} />` : l.rate.toFixed(2)}</td>
+            <td class=${td + ' text-right num'}>${(l.qty * l.rate).toFixed(2)}</td>
+            <td class=${td}>${can('editLines') && html`<button class="text-occ" aria-label="Remove line" onClick=${() => upd(l.id, x => { x.qty = 0; })}><${Icon} n="trash" /></button>`}</td></tr>`)}</tbody></table></div>
+          <div class="p-4 text-sm flex flex-col gap-1">
+            <div class="flex justify-between"><span>Items with tax</span><span class="num">${c.tx.toFixed(2)}</span></div>
+            <div class="flex justify-between"><span>Items without tax</span><span class="num">${c.pl.toFixed(2)}</span></div>
+            <div class="flex justify-between"><span>Tax</span><span class="num">${c.tax.toFixed(2)}</span></div>
+            <div class="flex justify-between font-semibold text-base pt-2 border-t border-line"><span>Total (BTC)</span><span class="num">${money(c.total)}</span></div>
+            <div class="text-xs text-muted">Meals: Breakfast ${c.meals.Breakfast} · Lunch ${c.meals.Lunch} · Dinner ${c.meals.Dinner}</div>
+            <div class="flex gap-2 mt-3"><button class=${btnP + ' flex-1'} onClick=${finalize}><${Icon} n="check" /> Generate invoice</button><button class=${btnS} onClick=${() => view(inv.id)}><${Icon} n="eye" /> Preview</button></div>
+            <div class="text-xs text-muted">Keep adding items for the whole stay. Generating creates a separate invoice for each category: Food (F), Laundry (L) and VIP Amenities (V).</div></div></div>`
+        : html`<${Empty} icon="pos" title="No items posted" text="Pick items on the left to add them to this invoice." />`}
+      </div></div></div>`;
+}
+
+/* ---------- invoices list ---------- */
+function Invoices({ db, save, can, toast, view }) {
+  const [q, setQ] = useState(''), [v, setV] = useState(null), [why, setWhy] = useState(''), [mg, setMg] = useState(null), [mts, setMts] = useState([]);
+  const rows = db.invoices.filter(i => !q || (invNo(i) + guestNames(i) + i.reference + i.department).toLowerCase().includes(q.toLowerCase())).slice().reverse();
+  const doVoid = () => { if (!why.trim()) return toast('Enter a reason to void.'); save(d => { const i = d.invoices.find(x => x.id === v); i.status = 'void'; i.voidReason = why.trim(); i.voidDate = today(); }); setV(null); setWhy(''); toast('Invoice voided.'); };
+  const targets = db.invoices.filter(i => i.status === 'open' && i.id !== mg);
+  const togM = id => setMts(p => (p.includes(id) ? p.filter(x => x !== id) : p.concat([id])));
+  const doMerge = () => {
+    if (!mts.length) return toast('Tick the invoices to merge.');
+    save(d => {
+      const t = d.invoices.find(i => i.id === mg); if (!t) return;
+      mts.forEach(id => {
+        const x = d.invoices.find(i => i.id === id); if (!x || x.status !== 'open') return;
+        const stayRooms = x.stayId ? d.stays.filter(q => q.id === x.stayId || q.mergedTo === x.stayId).map(q => roomLabelOf(d, q.roomId)) : [];
+        t.lines.push(...x.lines); x.lines = []; x.status = 'merged'; x.mergedInto = t.id;
+        t.guests = unionG(t.guests || [t.guest], x.guests || [x.guest]);
+        t.rooms = unionG(t.rooms || [], unionG(x.rooms || [], stayRooms));
+        if (x.stayId && t.stayId) d.stays.forEach(q => { if (q.id === x.stayId || q.mergedTo === x.stayId) q.mergedTo = t.stayId; });
+      });
+    });
+    const n = mts.length; setMg(null); setMts([]); toast(n + (n === 1 ? ' invoice' : ' invoices') + ' merged into one. Generate it once to issue a single invoice number.');
+  };
+  const exportXlsx = () => saveFile('invoices-' + today() + '.xlsx', () => xlsxBytes([['Invoices', [['Invoice no.', 'Date', 'Status', 'Guest', 'Category', 'Resident', 'Room', 'Reference', 'Department', 'Bill to', 'Taxable', 'Non-taxable', 'Tax', 'Total']]
+    .concat(rows.map(i => { const c = calc(i), inf = infoFor(db, i); return [invNo(i), i.date, i.status, guestNames(i), i.category, i.resident, inf.room, i.reference || '', i.department || '', 'BTC', +c.tx.toFixed(2), +c.pl.toFixed(2), +c.tax.toFixed(2), +c.total.toFixed(2)]; })), [14, 12, 9, 22, 14, 13, 22, 16, 16, 8, 11, 12, 10, 12]]]), toast);
+  const stCls = s => s === 'void' ? 'bg-occbg text-occ' : s === 'open' ? 'bg-dirtybg text-dirty' : s === 'merged' ? 'bg-ooobg text-ooo' : 'bg-vcbg text-vc';
+  const stTxt = { final: 'Final', open: 'Open', void: 'Void', merged: 'Merged' };
+  return html`<div><${Title} icon="list" right=${html`<button class=${btnS} disabled=${!rows.length} onClick=${exportXlsx}><${Icon} n="download" /> Download list (Excel)</button><div class="relative"><input id="inv-search" class=${inp + ' !w-56 pl-8'} placeholder="Search invoice, guest, ref" value=${q} onInput=${e => setQ(e.target.value)} /><${Icon} n="search" cls="absolute left-2.5 top-2.5 text-muted" /></div>`}>Invoices<//>
+    <div class=${card + ' scroll-x'}>${rows.length ? html`<table class="w-full text-sm"><thead><tr>${['Invoice no.', 'Date', 'Guest', 'Category', 'Reference / Dept', 'Total', 'Status', ''].map(h => html`<th key=${h} class=${th}>${h}</th>`)}</tr></thead>
+      <tbody>${rows.map(i => { const c = calc(i); return html`<tr key=${i.id}><td class=${td + ' num font-medium'}>${invNo(i)}</td><td class=${td + ' whitespace-nowrap'}>${fmtD(i.status === 'open' ? today() : i.date)}</td><td class=${td}>${guestNames(i)}</td><td class=${td}>${i.category}</td>
+        <td class=${td}>${i.reference || '-'}<div class="text-xs text-muted">${i.department || '-'}</div></td><td class=${td + ' num text-right'}>${money(c.total)}</td>
+        <td class=${td}><span class=${'px-2 py-0.5 rounded text-xs font-medium ' + stCls(i.status)}>${stTxt[i.status] || i.status}</span></td>
+        <td class=${td + ' text-right whitespace-nowrap'}><div class="flex gap-1.5 justify-end"><button class=${btnS + ' !h-8'} onClick=${() => view(i.id)}>View</button>
+          <button class=${btnS + ' !h-8'} aria-label=${'Print ' + invNo(i)} onClick=${() => view(i.id, true)}><${Icon} n="download" /> Print</button>
+          <button class=${btnS + ' !h-8'} aria-label=${'Download Excel ' + invNo(i)} onClick=${() => saveFile(invNo(i) + '.xlsx', () => xlsxBytes(invoiceSheet(i, infoFor(db, i), db.inv)), toast)}><${Icon} n="download" /> Excel</button>
+          <button class=${btnS + ' !h-8'} aria-label=${'Download PDF ' + invNo(i)} onClick=${() => saveFile(invNo(i) + '.pdf', () => invoicePdf(i, infoFor(db, i), db.inv), toast)}><${Icon} n="download" /> PDF</button>
+          ${can('merge') && i.status === 'open' && html`<button class=${btnS + ' !h-8'} onClick=${() => { setMg(i.id); setMts([]); }}><${Icon} n="merge" /> Merge</button>`}
+          ${can('voidInvoice') && i.status !== 'void' && i.status !== 'merged' && html`<button class=${btnD + ' !h-8'} onClick=${() => setV(i.id)}><${Icon} n="ban" /> Void</button>`}</div></td></tr>`; })}</tbody></table>`
+      : html`<${Empty} icon="pos" title="No invoices yet" text="Invoices appear here as soon as the first item is posted." />`}</div>
+    ${v && html`<${Modal} onClose=${() => setV(null)}><div class="p-5 flex flex-col gap-3"><div class="font-semibold text-lg">Void invoice ${invNo(db.invoices.find(i => i.id === v) || {})}</div>
+      <div class="text-sm text-muted">Voided invoices are excluded from all reports and cannot be restored.</div>
+      <${Field} label="Reason"><input id="void-why" class=${inp} value=${why} onInput=${e => setWhy(e.target.value)} autofocus /><//>
+      <div class="flex justify-end gap-2"><button class=${btnS} onClick=${() => setV(null)}>Cancel</button><button class=${btnD} onClick=${doVoid}>Void invoice</button></div></div><//>`}
+    ${mg && html`<${Modal} onClose=${() => setMg(null)}><div class="p-5 flex flex-col gap-3"><div class="font-semibold text-lg">Merge invoices into ${invNo(db.invoices.find(i => i.id === mg) || {})}</div>
+      <div class="text-sm text-muted">Tick every open invoice that should move into this one. Their items, guest names and rooms are combined, and the ticked invoices are marked Merged. Generate this invoice once to issue a single invoice number.</div>
+      ${targets.length ? html`<div class="max-h-64 overflow-y-auto border border-line rounded divide-y divide-line">${targets.map(i => html`<label key=${i.id} class="flex items-center gap-2 px-3 py-2 text-sm cursor-pointer"><input type="checkbox" aria-label=${'Merge invoice ' + invNo(i)} checked=${mts.includes(i.id)} onChange=${() => togM(i.id)} /><span class="min-w-0"><span class="font-medium">${guestNames(i)}</span><span class="block text-xs text-muted truncate">${invNo(i)} · ${infoFor(db, i).room}</span></span></label>`)}</div>`
+        : html`<div class="text-sm text-muted">There is no other open invoice to merge.</div>`}
+      <div class="flex items-center justify-between gap-2"><span class="text-xs text-muted">${mts.length} selected</span><div class="flex gap-2"><button class=${btnS} onClick=${() => setMg(null)}>Cancel</button><button class=${btnP} disabled=${!mts.length} onClick=${doMerge}><${Icon} n="merge" /> Merge ${mts.length || ''}</button></div></div></div><//>`}</div>`;
+}
+
+/* ---------- reports ---------- */
+const DAY_TABS = ['sale', 'plu', 'item', 'ivs', 'gd', 'occ'], DAY_SHEET = { sale: 'Sale report', plu: 'PLU report', item: 'Item-wise sales', ivs: 'Invoice wise item sales', gd: 'Guest details', occ: 'Occupancy report' };
+function dailyPack(db, date) {
+  return xlsxBytes(DAY_TABS.map(tab => {
+    const t = buildReports(db, { from: date, to: date, tab, scat: 'All', bt: 'All', oloc: 'All', ost: 'All', ofrom: date, oto: date, gq: '' }).tbl();
+    return [DAY_SHEET[tab], [[db.inv.org], [t.name], [t.sub || ('Date: ' + fmtD(date))], [], t.heads].concat(t.rows.map(r => r.map((v, i) => (i >= t.numFrom && v !== '' && !isNaN(v) ? +v : v))))];
+  }));
+}
+const AUTO_KEY = 'fortunenext.auto.v1';
+const autoGet = () => { try { return JSON.parse(localStorage.getItem(AUTO_KEY)) || { on: false, last: '' }; } catch (e) { return { on: false, last: '' }; } };
+const autoSet = o => { try { localStorage.setItem(AUTO_KEY, JSON.stringify(o)); } catch (e) {} };
+async function runDaily(db, date, toast) {
+  await saveFile('fortunenext-backup-' + date + '.json', () => JSON.stringify(db, null, 1), toast);
+  await saveFile('fortunenext-daily-reports-' + date + '.xlsx', () => dailyPack(db, date), toast);
+}
+
+function buildReports(db, { from, to, tab, scat, bt, oloc, ost, ofrom, oto, gq }) {
+  const BT = { Room: 'Room Post', Direct: 'Direct Bill' };
+  const invsAll = db.invoices.filter(i => i.status === 'final' && (bt === 'All' || (bt === 'Room') === !!i.stayId) && (i.finalDate || i.date) >= from && (i.finalDate || i.date) <= to);
+  const invs = scat === 'All' ? invsAll : invsAll.map(i => ({ ...i, lines: i.lines.filter(l => l.cat === scat) })).filter(i => i.lines.length);
+  const showFood = scat === 'All' || scat === 'Restaurant';
+  const lines = invs.flatMap(i => i.lines.map(l => ({ ...l, inv: i })));
+  const agg = key => { const m = {}; lines.forEach(l => { const k = key(l); const r = m[k] || (m[k] = { code: l.code, name: l.name, cat: l.cat, qty: 0, base: 0, tax: 0 }); r.qty += l.qty; r.base += l.qty * l.rate; r.tax += l.qty * l.rate * l.tax / 100; }); return Object.values(m).sort((a, b) => (a.cat + a.name).localeCompare(b.cat + b.name)); };
+  const plu = agg(l => l.code), iw = agg(l => l.itemId), cs = invs.map(calc), fd = invs.map(foodOf);
+  const FK = showFood ? ['qBreakfast', 'qLunch', 'qDinner', 'Breakfast', 'Lunch', 'Dinner', 'ALC', 'MRP', 'Other'] : [], fsum = k => fd.reduce((a, x) => a + x[k], 0), fv = (q, v) => (q[0] === 'q' ? String(v) : v.toFixed(2));
+  const sum = (a, k) => a.reduce((s, x) => s + x[k], 0);
+  const SALE_HEADS = ['Invoice no.', 'Date', 'Guest', 'Room', 'Guest category', 'Company', 'Resident / Non-resident', 'Reference', 'Department', 'Remarks'].concat(showFood ? ['Breakfast Qty', 'Lunch Qty', 'Dinner Qty', 'Food: Breakfast', 'Food: Lunch', 'Food: Dinner', 'Food: A-La-Carte', 'Food: MRP', 'Food: Other meals'] : []).concat(['Taxable', 'Non-taxable', 'Tax', 'Total']);
+  const OCC_HEADS = ['Location name', 'Room No.', 'Room Status', 'Guest Name', 'Pax', 'Guest Category', 'Company', 'Arrival Date', 'Departure Date', 'Reference', 'Remarks'];
+  const occStay = id => db.stays.find(x => x.roomId === id && x.status === 'inhouse');
+  const hist = ofrom !== today() || oto !== today();
+  const roomOf = id => db.rooms.find(r => r.id === id);
+  const occList = hist
+    ? db.stays.filter(x => (x.status === 'inhouse' || x.status === 'out') && x.arrive <= oto && (x.outAt || x.depart) >= ofrom && roomOf(x.roomId) && (oloc === 'All' || roomOf(x.roomId).prop === oloc))
+        .map(g => ({ r: roomOf(g.roomId), g, st: g.status === 'inhouse' ? 'Occupied' : 'Checked out' }))
+        .sort((a, b) => (Object.keys(PROPS).indexOf(a.r.prop) - Object.keys(PROPS).indexOf(b.r.prop)) || String(a.r.no).localeCompare(String(b.r.no), undefined, { numeric: true }) || a.g.arrive.localeCompare(b.g.arrive))
+    : db.rooms.filter(r => (oloc === 'All' || r.prop === oloc) && (ost === 'All' || (db.status[r.id] || 'VC') === ost)).map(r => { const k = db.status[r.id] || 'VC'; return { r, g: occStay(r.id) || null, st: ST[k].label, key: k }; });
+  const occRows = occList.map(({ r, g, st }) => [PROPS[r.prop], r.no, st, g ? g.guest : '', g ? (g.pax || 1) : '', g ? g.category : '', g ? (g.company || '') : '', g ? fmtD(g.arrive) : '', g ? fmtD(g.depart) : '', g ? (g.reference || '') : '', g ? (g.remarks || '') : '']);
+  const GD_HEADS = ['Name', 'Company', 'Visit Dates', 'Departure Dates', 'Reference', 'Department', 'Room Number', 'Invoice Numbers'];
+  const gdAll = db.stays.filter(x => (x.status === 'inhouse' || x.status === 'out') && x.arrive <= to && (x.outAt || x.depart) >= from).sort((a, b) => (a.arrive + a.guest).localeCompare(b.arrive + b.guest))
+    .map(x => [x.guest, x.company || '', fmtD(x.arrive), fmtD(x.outAt || x.depart), x.reference || '', x.department || '', roomLabelOf(db, x.roomId),
+      db.invoices.filter(i => i.no && i.status !== 'void' && i.status !== 'merged' && (i.stayId === x.id || (x.mergedTo && i.stayId === x.mergedTo))).map(i => i.no).join(', ')]);
+  const gdRows = gdAll.filter(r => !gq.trim() || r.join(' ').toLowerCase().includes(gq.trim().toLowerCase()));
+  const overIdx = occList.map((o, k) => (o.g && (o.g.outAt || today()) > o.g.depart ? k : -1)).filter(k => k >= 0);
+  const occIn = occList.filter(o => o.g).length, occPax = occRows.reduce((a, r) => a + (+r[4] || 0), 0);
+  const occTot = hist ? ['Total', occList.length + ' stays', '', ''] : ['Total', occList.length + ' rooms', occIn + ' occupied', ''];
+  const ivRows = invs.flatMap(i => { const f = infoFor(db, i); return i.lines.map(l => [invNo(i), fmtD(i.finalDate || i.date), guestNames(i), f.room, catLabel(l.cat), l.name, l.qty, l.rate.toFixed(2), (l.qty * l.rate).toFixed(2), (l.qty * l.rate * l.tax / 100).toFixed(2), (l.qty * l.rate * (1 + l.tax / 100)).toFixed(2)]); });
+  const IV_HEADS = ['Invoice no.', 'Date', 'Guest', 'Room', 'Category', 'Item', 'Qty', 'Rate', 'Value', 'Tax', 'Total'];
+  const ivSum = k => ivRows.reduce((a, r) => a + (+r[k] || 0), 0);
+  const tbl = () => { const t = tbl0(); if (tab !== 'occ' && bt !== 'All') t.name += ' - ' + BT[bt]; return t; };
+  const tbl0 = () => {
+    if (tab === 'gd') return { numFrom: 99, name: 'Guest details', heads: GD_HEADS, rows: gdRows };
+    if (tab === 'occ') return { numFrom: 99, name: 'Occupancy report', sub: hist ? 'From ' + fmtD(ofrom) + ' to ' + fmtD(oto) : 'As on ' + fmtD(today()) + ', ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }), heads: OCC_HEADS, redCol: 8, redRows: overIdx,
+      rows: occRows.concat([occTot.concat([occPax, '', '', '', '', '', ''])]) };
+    if (tab === 'sale') return { numFrom: 10, name: 'Sale report' + (scat === 'All' ? '' : ' - ' + catLabel(scat)), heads: SALE_HEADS,
+      rows: invs.map((i, k) => { const f = infoFor(db, i); return [invNo(i), fmtD(i.finalDate || i.date), guestNames(i), f.room, f.category, f.company, f.resident, f.reference || '', f.department || '', f.remarks].concat(FK.map(q => fv(q, fd[k][q]))).concat([cs[k].tx.toFixed(2), cs[k].pl.toFixed(2), cs[k].tax.toFixed(2), cs[k].total.toFixed(2)]); })
+        .concat([['Total (' + invs.length + ' invoices)', '', '', '', '', '', '', '', '', ''].concat(FK.map(q => fv(q, fsum(q)))).concat([sum(cs, 'tx').toFixed(2), sum(cs, 'pl').toFixed(2), sum(cs, 'tax').toFixed(2), sum(cs, 'total').toFixed(2)])]) };
+    if (tab === 'ivs') return { numFrom: 6, name: 'Invoice wise item sales' + (scat === 'All' ? '' : ' - ' + catLabel(scat)), heads: IV_HEADS, rows: ivRows.concat([['Total (' + invs.length + ' invoices)', '', '', '', '', '', ivSum(6), '', ivSum(8).toFixed(2), ivSum(9).toFixed(2), ivSum(10).toFixed(2)]]) };
+    if (tab === 'plu') return { numFrom: 2, name: 'PLU report' + (scat === 'All' ? '' : ' - ' + catLabel(scat)), heads: ['PLU code', 'Item', 'Qty', 'Amount'], rows: plu.map(r => [r.code, r.name, r.qty, (r.base + r.tax).toFixed(2)]).concat([['Total', '', sum(plu, 'qty'), (sum(plu, 'base') + sum(plu, 'tax')).toFixed(2)]]) };
+    return { numFrom: 2, name: 'Item-wise sales' + (scat === 'All' ? '' : ' - ' + catLabel(scat)), heads: ['Category', 'Item', 'Qty', 'Value', 'Tax', 'Total'], rows: iw.map(r => [r.cat, r.name, r.qty, r.base.toFixed(2), r.tax.toFixed(2), (r.base + r.tax).toFixed(2)])
+      .concat([['Total', '', sum(iw, 'qty'), sum(iw, 'base').toFixed(2), sum(iw, 'tax').toFixed(2), (sum(iw, 'base') + sum(iw, 'tax')).toFixed(2)]]) };
+  };
+  return { invsAll, invs, showFood, lines, plu, iw, cs, fd, FK, fsum, fv, sum, SALE_HEADS, OCC_HEADS, GD_HEADS, IV_HEADS, ivRows, ivSum, occList, occRows, occTot, occPax, occIn, overIdx, hist, gdAll, gdRows, tbl, BT };
+}
+
+function Reports({ db, toast }) {
+  const [from, setFrom] = useState(today()), [to, setTo] = useState(today()), [tab, setTab] = useState('sale'), [scat, setScat] = useState('All'), [oloc, setOloc] = useState('All'), [ost, setOst] = useState('All'), [bt, setBt] = useState('All'), [gq, setGq] = useState(''), [ofrom, setOfrom] = useState(today()), [oto, setOto] = useState(today());
+  const { invsAll, invs, showFood, lines, plu, iw, cs, fd, FK, fsum, fv, sum, SALE_HEADS, OCC_HEADS, GD_HEADS, IV_HEADS, ivRows, ivSum, occList, occRows, occTot, occPax, occIn, overIdx, hist, gdAll, gdRows, tbl, BT } = buildReports(db, { from, to, tab, scat, bt, oloc, ost, ofrom, oto, gq });
+  const T = ({ heads, nf = 2, children }) => html`<div class="scroll-x"><table class="w-full text-sm"><thead><tr>${heads.map((h, i) => html`<th key=${h} class=${th + (i >= nf ? ' text-right' : '')}>${h}</th>`)}</tr></thead><tbody>${children}</tbody></table></div>`;
+  const none = html`<${Empty} icon="report" title="No finalised invoices in this range" text="Generate invoices in POS & Billing, then choose the dates." />`;
+  const fname = ext => tbl().name.replace(/[^a-z]+/gi, '-').toLowerCase() + '_' + (tab === 'occ' ? (hist ? ofrom + '_to_' + oto : today()) : from + '_to_' + to) + '.' + ext;
+  const dlXlsx = () => saveFile(fname('xlsx'), () => { const t = tbl(); return xlsxBytes([[t.name, [[db.inv.org], [t.name], [t.sub || ('From ' + fmtD(from) + ' to ' + fmtD(to))], [], t.heads].concat(t.rows.map(r => r.map((v, i) => (i >= t.numFrom && v !== '' && !isNaN(v) ? +v : v))))]]); }, toast);
+  const dlPdf = () => saveFile(fname('pdf'), () => tablePdf(tbl(), from, to, db.inv), toast);
+  return html`<div><${Title} icon="report" right=${html`<button class=${btnS} disabled=${tab === 'gd' ? !gdRows.length : tab === 'occ' ? !occRows.length : !invs.length} onClick=${dlXlsx}><${Icon} n="download" /> Excel</button><button class=${btnS} disabled=${tab === 'gd' ? !gdRows.length : tab === 'occ' ? !occRows.length : !invs.length} onClick=${dlPdf}><${Icon} n="download" /> PDF</button>`}>Reports<//>
+    <div class="flex flex-wrap items-end gap-3 mb-4">
+      <div class="flex rounded border border-line overflow-hidden">${[['sale', 'Sale report'], ['plu', 'PLU report'], ['item', 'Item-wise sales'], ['ivs', 'Invoice wise item sales'], ['gd', 'Guest details'], ['occ', 'Occupancy report']].map(v => html`<button key=${v[0]} class=${'h-9 px-3 text-sm ' + (tab === v[0] ? 'bg-accent text-white' : 'bg-white')} onClick=${() => setTab(v[0])}>${v[1]}</button>`)}</div>
+      ${tab === 'occ' ? html`<${Field} label="From"><input id="oc-from" type="date" max=${today()} class=${inp + ' !w-40'} value=${ofrom} onChange=${e => { const v = e.target.value || today(); setOfrom(v); if (v > oto) setOto(v); }} /><//>
+        <${Field} label="To"><input id="oc-to" type="date" max=${today()} min=${ofrom} class=${inp + ' !w-40'} value=${oto} onChange=${e => setOto(e.target.value || today())} /><//>
+        <${Field} label="Location"><select id="oc-loc" class=${inp + ' !w-48'} value=${oloc} onChange=${e => setOloc(e.target.value)}><option value="All">All locations</option>${Object.keys(PROPS).map(k => html`<option key=${k} value=${k}>${PROPS[k]}</option>`)}</select><//>
+        ${!hist && html`<${Field} label="Room status"><select id="oc-st" class=${inp + ' !w-44'} value=${ost} onChange=${e => setOst(e.target.value)}><option value="All">All statuses</option>${Object.keys(ST).map(k => html`<option key=${k} value=${k}>${ST[k].label}</option>`)}</select><//>`}
+        <div class="text-xs text-muted pb-2">${hist ? 'Past occupancy: every guest stay that overlaps the chosen dates. Set both dates to today for the live room status.' : 'Live status of every room right now. Guest details are for rooms with a checked-in guest. Choose earlier dates to see past occupancy.'} A departure date in red means the guest stayed past it.</div>` : html`      <${Field} label="From"><input id="rp-from" type="date" class=${inp + ' !w-40'} value=${from} onChange=${e => setFrom(e.target.value)} /><//>
+      <${Field} label="To"><input id="rp-to" type="date" class=${inp + ' !w-40'} value=${to} onChange=${e => setTo(e.target.value)} /><//>
+      ${tab !== 'gd' && html`      <${Field} label="Bill type"><select id="rp-bt" class=${inp + ' !w-40'} value=${bt} onChange=${e => setBt(e.target.value)}><option value="All">All bills</option><option value="Room">Room Post</option><option value="Direct">Direct Bill</option></select><//>
+      <${Field} label="Sales category"><select id="rp-cat" class=${inp + ' !w-44'} value=${scat} onChange=${e => setScat(e.target.value)}><option value="All">All sales</option><option value="Restaurant">Food</option><option value="Laundry">Laundry</option><option value="VIP Amenities">VIP Amenities</option></select><//>
+      <div class="text-xs text-muted pb-2">Final invoices only. Open, merged and voided invoices are excluded.</div>`}
+      ${tab === 'gd' && html`<${Field} label="Search"><input id="gd-search" type="search" class=${inp + ' !w-64'} placeholder="Name, company, room, invoice no…" value=${gq} onInput=${e => setGq(e.target.value)} /><//>
+        <div class="text-xs text-muted pb-2">Every guest who stayed in the date range, with their final invoice numbers.</div>`}`}</div>
+    <div class=${card}>${tab === 'gd' ? (gdRows.length ? html`<${T} heads=${GD_HEADS} nf=${99}>
+        ${gdRows.map((r, k) => html`<tr key=${k}>${r.map((v, i) => html`<td key=${i} class=${td + (i === 2 || i === 3 ? ' whitespace-nowrap' : '') + (i === 7 ? ' num' : '')}>${v === '' ? '-' : v}</td>`)}</tr>`)}
+        <tr class="bg-slate-50 font-semibold"><td class=${td} colspan="8">Total: ${gdRows.length} guests${gq.trim() ? ' (of ' + gdAll.length + ')' : ''}</td></tr><//>`
+      : html`<${Empty} icon="user" title=${gq ? "No guests match your search" : "No guests in this date range"} text=${gq ? "Try a different name, company, room or invoice number." : "Choose other dates."} />`)
+      : tab === 'occ' ? (occRows.length ? html`<${T} heads=${OCC_HEADS} nf=${99}>
+        ${occList.map((o, k) => { const row = occRows[k]; return html`<tr key=${k}>${row.map((v, i) => (i === 2 && !hist ? html`<td key=${i} class=${td}><${Pill} s=${o.key} /></td>` : html`<td key=${i} class=${td + (i === 1 || i === 4 ? ' num' : '') + (i === 7 || i === 8 ? ' whitespace-nowrap' : '') + (i === 8 && overIdx.includes(k) ? ' text-red-600 font-semibold bg-red-50' : '')} title=${i === 8 && overIdx.includes(k) ? 'Stay is past the departure date' : undefined}>${v === '' ? '-' : v}</td>`))}</tr>`; })}
+        <tr class="bg-slate-50 font-semibold"><td class=${td}>Total</td><td class=${td + ' num'}>${occTot[1]}</td><td class=${td}>${occTot[2]}</td><td class=${td}></td><td class=${td + ' num'}>${occPax}</td><td class=${td} colspan="6"></td></tr><//>`
+      : html`<${Empty} icon="bed" title=${hist ? "No guest stays in these dates" : "No rooms match this filter"} text=${hist ? "Choose other dates or location." : "Choose another location or status."} />`)
+      : !invs.length ? none : tab === 'ivs' ? html`<${T} heads=${IV_HEADS} nf=${6}>
+        ${ivRows.map((r, k) => html`<tr key=${k}>${r.map((v, i) => html`<td key=${i} class=${td + (i === 0 ? ' num' : '') + (i === 1 ? ' whitespace-nowrap' : '') + (i >= 6 ? ' num text-right' : '')}>${v === '' ? '-' : v}</td>`)}</tr>`)}
+        <tr class="bg-slate-50 font-semibold"><td class=${td} colspan="6">Total (${invs.length} invoices)</td><td class=${td + ' num text-right'}>${ivSum(6)}</td><td class=${td}></td><td class=${td + ' num text-right'}>${ivSum(8).toFixed(2)}</td><td class=${td + ' num text-right'}>${ivSum(9).toFixed(2)}</td><td class=${td + ' num text-right'}>${ivSum(10).toFixed(2)}</td></tr><//>`
+      : tab === 'sale' ? html`<${T} heads=${SALE_HEADS} nf=${10}>
+        ${invs.map((i, k) => { const c = cs[k], inf = infoFor(db, i); return html`<tr key=${i.id}><td class=${td + ' num'}>${invNo(i)}</td><td class=${td + ' whitespace-nowrap'}>${fmtD(i.finalDate || i.date)}</td><td class=${td}>${guestNames(i)}</td><td class=${td}>${inf.room}</td><td class=${td}>${inf.category}</td><td class=${td}>${inf.company || '-'}</td><td class=${td}>${inf.resident}</td><td class=${td}>${inf.reference || '-'}</td><td class=${td}>${inf.department || '-'}</td><td class=${td}>${inf.remarks || '-'}</td>
+          ${FK.map(q => html`<td key=${q} class=${td + ' num text-right'}>${fv(q, fd[k][q])}</td>`)}<td class=${td + ' num text-right'}>${c.tx.toFixed(2)}</td><td class=${td + ' num text-right'}>${c.pl.toFixed(2)}</td><td class=${td + ' num text-right'}>${c.tax.toFixed(2)}</td><td class=${td + ' num text-right font-medium'}>${c.total.toFixed(2)}</td></tr>`; })}
+        <tr class="bg-slate-50 font-semibold"><td class=${td} colspan="10">Total (${invs.length} invoices)</td>
+          ${FK.map(q => html`<td key=${q} class=${td + ' num text-right'}>${fv(q, fsum(q))}</td>`)}<td class=${td + ' num text-right'}>${sum(cs, 'tx').toFixed(2)}</td><td class=${td + ' num text-right'}>${sum(cs, 'pl').toFixed(2)}</td><td class=${td + ' num text-right'}>${sum(cs, 'tax').toFixed(2)}</td><td class=${td + ' num text-right'}>${sum(cs, 'total').toFixed(2)}</td></tr><//>`
+      : html`<${T} heads=${tab === 'plu' ? ['PLU code', 'Item', 'Qty', 'Amount'] : ['Category', 'Item', 'Qty', 'Value', 'Tax', 'Total']}>
+        ${(tab === 'plu' ? plu : iw).map((r, i) => html`<tr key=${i}><td class=${td + (tab === 'plu' ? ' num' : '')}>${tab === 'plu' ? r.code : r.cat}</td><td class=${td}>${r.name}</td><td class=${td + ' num text-right'}>${r.qty}</td>
+          ${tab === 'plu' ? html`<td class=${td + ' num text-right'}>${(r.base + r.tax).toFixed(2)}</td>` : html`<td class=${td + ' num text-right'}>${r.base.toFixed(2)}</td><td class=${td + ' num text-right'}>${r.tax.toFixed(2)}</td><td class=${td + ' num text-right font-medium'}>${(r.base + r.tax).toFixed(2)}</td>`}</tr>`)}
+        <tr class="bg-slate-50 font-semibold"><td class=${td} colspan="2">Total</td><td class=${td + ' num text-right'}>${sum(plu, 'qty')}</td>
+          ${tab === 'plu' ? html`<td class=${td + ' num text-right'}>${(sum(plu, 'base') + sum(plu, 'tax')).toFixed(2)}</td>` : html`<td class=${td + ' num text-right'}>${sum(iw, 'base').toFixed(2)}</td><td class=${td + ' num text-right'}>${sum(iw, 'tax').toFixed(2)}</td><td class=${td + ' num text-right'}>${(sum(iw, 'base') + sum(iw, 'tax')).toFixed(2)}</td>`}</tr><//>`}</div></div>`;
+}
+
+/* ---------- item master ---------- */
+function Items({ db, save, can, toast }) {
+  const empty = { code: '', name: '', cat: 'Restaurant', rate: '', tax: 0, meal: 'None' };
+  const [f, setF] = useState(empty), [ed, setEd] = useState(null);
+  const set = (k, v) => setF(p => ({ ...p, [k]: v }));
+  const submit = () => {
+    if (!f.code.trim() || !f.name.trim() || f.rate === '') return toast('Enter code, name and rate.');
+    if (db.items.some(i => i.code === f.code.trim() && i.id !== ed)) return toast('That item code already exists.');
+    if (ed) save(d => { const i = d.items.find(x => x.id === ed); const keep = i.rate; Object.assign(i, { ...f, code: f.code.trim(), name: f.name.trim(), rate: can('price') ? +f.rate : keep, tax: +f.tax }); });
+    else save(d => { d.items.push({ id: uid(), ...f, code: f.code.trim(), name: f.name.trim(), rate: +f.rate, tax: +f.tax, active: true }); });
+    setF(empty); setEd(null); toast(ed ? 'Item updated.' : 'Item added.');
+  };
+  return html`<div><${Title} icon="food">Item Master<//>
+    <div class=${card + ' p-4 mb-4'}><div class="font-semibold mb-3">${ed ? 'Edit item' : 'Add item'}</div>
+      <div class="grid grid-cols-2 lg:grid-cols-6 gap-3">
+        <${Field} label="PLU code"><input id="it-code" class=${inp} value=${f.code} onInput=${e => set('code', e.target.value)} /><//>
+        <${Field} label="Item name" cls="col-span-2"><input id="it-name" class=${inp} value=${f.name} onInput=${e => set('name', e.target.value)} /><//>
+        <${Field} label="Category"><select id="it-cat" class=${inp} value=${f.cat} onChange=${e => set('cat', e.target.value)}>${CATS.map(c => html`<option key=${c}>${c}</option>`)}</select><//>
+        <${Field} label="Rate (₹)"><input id="it-rate" type="number" min="0" class=${inp} value=${f.rate} disabled=${ed && !can('price')} onInput=${e => set('rate', e.target.value)} /><//>
+        <${Field} label="Tax % (0 = no tax)"><input id="it-tax" type="number" min="0" class=${inp} value=${f.tax} onInput=${e => set('tax', e.target.value)} /><//>
+        <${Field} label="Food category (meal)"><select id="it-meal" class=${inp} value=${f.meal} onChange=${e => set('meal', e.target.value)}>${MEALS.map(m => html`<option key=${m}>${m}</option>`)}</select><//>
+        <div class="flex items-end gap-2 col-span-2"><button class=${btnP} onClick=${submit}>${ed ? 'Save changes' : 'Add item'}</button>${ed && html`<button class=${btnS} onClick=${() => { setEd(null); setF(empty); }}>Cancel</button>`}</div></div></div>
+    <div class=${card + ' scroll-x'}>${db.items.length ? html`<table class="w-full text-sm"><thead><tr>${['PLU', 'Item', 'Category', 'Rate', 'Tax %', 'Meal', 'Active', ''].map(h => html`<th key=${h} class=${th}>${h}</th>`)}</tr></thead>
+      <tbody>${db.items.map(i => html`<tr key=${i.id}><td class=${td + ' num'}>${i.code}</td><td class=${td}>${i.name}</td><td class=${td}>${i.cat}</td><td class=${td + ' num'}>${money(i.rate)}</td><td class=${td + ' num'}>${i.tax}</td><td class=${td}>${i.meal}</td>
+        <td class=${td}><input type="checkbox" aria-label="Active" checked=${i.active !== false} onChange=${e => save(d => { d.items.find(x => x.id === i.id).active = e.target.checked; })} /></td>
+        <td class=${td + ' text-right whitespace-nowrap'}><button class=${btnS + ' !h-8'} onClick=${() => { setEd(i.id); setF({ code: i.code, name: i.name, cat: i.cat, rate: i.rate, tax: i.tax, meal: i.meal }); }}><${Icon} n="pencil" /> Edit</button>
+          <button class=${btnS + ' !h-8 text-occ'} aria-label="Delete item" onClick=${() => { save(d => { d.items = d.items.filter(x => x.id !== i.id); }); toast('Item deleted. Past invoices keep their lines.'); }}><${Icon} n="trash" /></button></td></tr>`)}</tbody></table>`
+      : html`<${Empty} icon="food" title="No items yet" text="Add your restaurant dishes, laundry services and VIP amenities above. They show up in POS & Billing immediately." />`}</div></div>`;
+}
+
+/* ---------- rooms ---------- */
+function Rooms({ db, save, toast }) {
+  const [f, setF] = useState({ prop: 'GH1', no: '', type: 'Standard' });
+  const add = () => { const no = f.no.trim(); if (!no) return toast('Enter a room number.'); if (db.rooms.some(r => r.prop === f.prop && r.no === no)) return toast('That room already exists in this property.');
+    save(d => { const r = { id: f.prop + '-' + no, prop: f.prop, no, type: f.type }; d.rooms.push(r); d.status[r.id] = 'VC'; }); setF({ ...f, no: '' }); };
+  const del = r => { if (db.stays.some(s => s.roomId === r.id && (s.status === 'inhouse' || s.status === 'reserved'))) return toast('Room has a guest or reservation.'); save(d => { d.rooms = d.rooms.filter(x => x.id !== r.id); delete d.status[r.id]; }); };
+  return html`<div><${Title} icon="bed">Rooms<//>
+    <div class=${card + ' p-4 mb-4 flex flex-wrap items-end gap-3'}><${Field} label="Property"><select id="rm-prop" class=${inp} value=${f.prop} onChange=${e => setF({ ...f, prop: e.target.value })}>${Object.entries(PROPS).map(p => html`<option key=${p[0]} value=${p[0]}>${p[1]}</option>`)}</select><//>
+      <${Field} label="Room number"><input id="rm-no" class=${inp + ' !w-28'} value=${f.no} onInput=${e => setF({ ...f, no: e.target.value })} /><//>
+      <${Field} label="Type"><select id="rm-type" class=${inp} value=${f.type} onChange=${e => setF({ ...f, type: e.target.value })}>${TYPES.map(t => html`<option key=${t}>${t}</option>`)}</select><//>
+      <button class=${btnP} onClick=${add}><${Icon} n="plus" /> Add room</button></div>
+    ${Object.keys(PROPS).map(p => html`<div key=${p} class=${card + ' mb-4'}><div class="px-4 py-2.5 border-b border-line font-semibold">${PROPS[p]}</div>
+      <div class="p-3 grid gap-2" style=${{ gridTemplateColumns: 'repeat(auto-fill,minmax(150px,1fr))' }}>${db.rooms.filter(r => r.prop === p).map(r => html`<div key=${r.id} class="border border-line rounded p-2 flex items-center gap-1.5">
+        <span class="num font-semibold w-10">${r.no}</span><select aria-label=${'Type of room ' + r.no} class="h-8 text-xs border border-line rounded flex-1 min-w-0 bg-white" value=${r.type} onChange=${e => save(d => { d.rooms.find(x => x.id === r.id).type = e.target.value; })}>${TYPES.map(t => html`<option key=${t}>${t}</option>`)}</select>
+        <button class="text-occ" aria-label=${'Delete room ' + r.no} onClick=${() => del(r)}><${Icon} n="trash" size=${14} /></button></div>`)}</div></div>`)}</div>`;
+}
+
+/* ---------- users & permissions ---------- */
+function Users({ db, save, user, toast }) {
+  const [f, setF] = useState({ name: '', pw: '', role: 'user' }), [pwEdit, setPwEdit] = useState({});
+  const add = () => { if (!f.name.trim() || f.pw.length < 4) return toast('Enter a name and a password of at least 4 characters.'); if (db.users.some(u => u.name.toLowerCase() === f.name.trim().toLowerCase())) return toast('User name already exists.');
+    save(d => { d.users.push({ id: uid(), name: f.name.trim(), pw: f.pw, role: f.role }); }); setF({ name: '', pw: '', role: 'user' }); toast('User added.'); };
+  const setPw = u => { const p = pwEdit[u.id] || ''; if (p.length < 4) return toast('Password needs at least 4 characters.'); save(d => { d.users.find(x => x.id === u.id).pw = p; }); setPwEdit({ ...pwEdit, [u.id]: '' }); toast('Password changed.'); };
+  const admins = db.users.filter(u => u.role === 'admin').length;
+  return html`<div><${Title} icon="users">Users & Permissions<//>
+    <div class="grid xl:grid-cols-2 gap-4">
+      <div class=${card + ' p-4'}><div class="font-semibold mb-3">Users</div>
+        ${db.users.map(u => html`<div key=${u.id} class="flex flex-wrap items-center gap-2 py-2 border-b border-line">
+          <div class="w-28 font-medium">${u.name}</div>
+          <select aria-label=${'Role of ' + u.name} class="h-8 border border-line rounded text-sm bg-white" value=${u.role} disabled=${u.role === 'admin' && admins < 2} onChange=${e => save(d => { d.users.find(x => x.id === u.id).role = e.target.value; })}><option value="admin">Administrator</option><option value="user">User</option></select>
+          <input aria-label=${'New password for ' + u.name} type="password" placeholder="New password" class=${inp + ' !h-8 !w-36'} value=${pwEdit[u.id] || ''} onInput=${e => setPwEdit({ ...pwEdit, [u.id]: e.target.value })} />
+          <button class=${btnS + ' !h-8'} onClick=${() => setPw(u)}>Change</button>
+          ${u.id !== user.id && html`<button class="text-occ" aria-label=${'Delete ' + u.name} onClick=${() => save(d => { d.users = d.users.filter(x => x.id !== u.id); })}><${Icon} n="trash" /></button>`}</div>`)}
+        <div class="font-semibold mt-5 mb-2">Add user</div>
+        <div class="flex flex-wrap gap-2"><input id="nu-name" class=${inp + ' !w-36'} placeholder="User name" value=${f.name} onInput=${e => setF({ ...f, name: e.target.value })} /><input id="nu-pw" type="password" class=${inp + ' !w-36'} placeholder="Password" value=${f.pw} onInput=${e => setF({ ...f, pw: e.target.value })} />
+          <select id="nu-role" class=${inp + ' !w-36'} value=${f.role} onChange=${e => setF({ ...f, role: e.target.value })}><option value="user">User</option><option value="admin">Administrator</option></select><button class=${btnP} onClick=${add}>Add</button></div></div>
+      <div class=${card + ' p-4'}><div class="font-semibold mb-1">Permissions</div><div class="text-xs text-muted mb-3">Administrators always hold every permission, including void invoice and Settings. Tick what the User role may do.</div>
+        <table class="w-full text-sm"><thead><tr><th class=${th}>Permission</th><th class=${th + ' text-center'}>Admin</th><th class=${th + ' text-center'}>User</th></tr></thead>
+        <tbody>${PERMS.map(p => html`<tr key=${p[0]}><td class=${td}>${p[1]}</td><td class=${td + ' text-center'}><input type="checkbox" checked disabled aria-label=${'Admin ' + p[1]} /></td>
+          <td class=${td + ' text-center'}><input type="checkbox" aria-label=${'User ' + p[1]} checked=${!!db.perms.user[p[0]]} onChange=${e => save(d => { d.perms.user[p[0]] = e.target.checked; })} /></td></tr>`)}</tbody></table></div></div></div>`;
+}
+
+/* ---------- invoice designer ---------- */
+function Designer({ db, save, toast }) {
+  const c = db.inv, set = (k, v) => save(d => { d.inv[k] = v; });
+  const sample = { id: 's', no: c.prefix + '00001', date: today(), status: 'final', lines: [
+    { id: 'a', name: 'Dinner buffet', cat: 'Restaurant', meal: 'Dinner', qty: 2, rate: 450, tax: 5, date: today(), room: '101' },
+    { id: 'b', name: 'Breakfast', cat: 'Restaurant', meal: 'Breakfast', qty: 2, rate: 250, tax: 0, date: today(), room: '101' },
+    { id: 'c', name: 'Laundry, shirt', cat: 'Laundry', meal: 'None', qty: 3, rate: 40, tax: 12, date: today(), room: '101' },
+    { id: 'd', name: 'Fruit basket', cat: 'VIP Amenities', meal: 'None', qty: 1, rate: 600, tax: 0, date: today(), room: '101' }] };
+  const si = { guest: 'Sample Guest', category: 'Employee', resident: 'Resident', reference: 'REF-1234', department: 'Operations', room: '101 (Guest House 1)', arrive: today(), depart: addDays(today(), 2) };
+  const T = ({ k, label, cls = '' }) => html`<${Field} label=${label} cls=${cls}><input id=${'dz-' + k} class=${inp} value=${c[k]} onInput=${e => set(k, e.target.value)} /><//>`;
+  const Sw = ({ k, label }) => html`<label class="flex items-center gap-2 text-sm"><input type="checkbox" checked=${!!c[k]} onChange=${e => set(k, e.target.checked)} />${label}</label>`;
+  const onLogo = e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    if (!/^image\/(png|jpe?g|webp)$/.test(f.type)) { toast('Use a PNG, JPG or WebP image.'); e.target.value = ''; return; }
+    const r = new FileReader();
+    r.onload = () => { const im = new Image(); im.onload = () => {
+      const s = Math.min(1, 600 / im.width, 300 / im.height), cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(im.width * s)); cv.height = Math.max(1, Math.round(im.height * s));
+      cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); set('logo', cv.toDataURL('image/png')); toast('Logo added.'); };
+      im.onerror = () => toast('That image could not be read.'); im.src = r.result; };
+    r.readAsDataURL(f); e.target.value = '';
+  };
+  return html`<div><${Title} icon="designer">Invoice Designer<//>
+    <div class="grid xl:grid-cols-5 gap-4"><div class=${card + ' p-4 xl:col-span-2 self-start flex flex-col gap-3'}>
+      <div class="border border-line rounded p-3 flex flex-col gap-2"><div class="text-xs font-medium text-muted">Logo</div>
+        ${c.logo && html`<div class="flex items-center gap-3"><img src=${c.logo} alt="Current logo" style=${{ height: '48px', maxWidth: '160px', objectFit: 'contain' }} /><button class=${btnS + ' !h-8'} onClick=${() => set('logo', '')}><${Icon} n="trash" /> Remove</button></div>`}
+        <input id="dz-logo" type="file" accept="image/png,image/jpeg,image/webp" class="text-sm" onChange=${onLogo} />
+        <label class="flex items-center gap-3 text-sm">Logo height<input id="dz-logosize" type="range" min="30" max="120" value=${c.logoSize || 60} onInput=${e => set('logoSize', +e.target.value)} /><span class="num">${c.logoSize || 60}px</span></label></div>
+      <${T} k="org" label="Hotel / organisation name" /><${Field} label="Address"><textarea id="dz-address" rows="2" class=${inp + ' !h-auto py-2'} value=${c.address} onInput=${e => set('address', e.target.value)}></textarea><//>
+      <div class="grid grid-cols-2 gap-3"><${T} k="gstin" label="GSTIN" /><${T} k="phone" label="Phone" /><${T} k="title" label="Invoice title" /><${T} k="prefixF" label="Food invoice prefix" /><${T} k="prefixL" label="Laundry invoice prefix" /><${T} k="prefixV" label="VIP Amenities invoice prefix" /><${T} k="prefix" label="Other / sample prefix" /></div>
+      <div class="grid grid-cols-3 gap-3"><${Field} label="Accent colour"><input id="dz-accent" type="color" class="w-full h-9 border border-line rounded bg-white" value=${c.accent} onInput=${e => set('accent', e.target.value)} /><//>
+        <${Field} label="Text size"><select id="dz-size" class=${inp} value=${c.size} onChange=${e => set('size', e.target.value)}><option value="sm">Small</option><option value="md">Medium</option><option value="lg">Large</option></select><//>
+        <${Field} label="Header"><select id="dz-align" class=${inp} value=${c.align} onChange=${e => set('align', e.target.value)}><option value="left">Left</option><option value="center">Centered</option></select><//></div>
+      <div class="grid grid-cols-2 gap-2 py-1"><${Sw} k="showRoom" label="Room" /><${Sw} k="showCategory" label="Guest category" /><${Sw} k="showResidency" label="Resident status" /><${Sw} k="showReference" label="Reference" /><${Sw} k="showDepartment" label="Department" /><${Sw} k="showStayDates" label="Stay dates" /><${Sw} k="compact" label="Compact (smaller) invoice" /><${Sw} k="showTaxSplit" label="Tax breakup" /></div>
+      <${Field} label="Terms"><textarea id="dz-terms" rows="2" class=${inp + ' !h-auto py-2'} value=${c.terms} onInput=${e => set('terms', e.target.value)}></textarea><//>
+      <${T} k="footer" label="Footer message" /><div class="grid grid-cols-2 gap-3"><${T} k="signL" label="Left signature label" /><${T} k="signR" label="Right signature label" /></div>
+      <div class="text-xs text-muted">Changes save automatically and apply to every invoice view and PDF. Payment mode and billed-by are not printed in the header.</div></div>
+      <div class="xl:col-span-3 min-w-0"><${InvoiceView} inv=${sample} info=${si} cfg=${c} sample=${true} /></div></div></div>`;
+}
+
+/* ---------- backup & data ---------- */
+function DataTab({ db, save, replace, toast }) {
+  const [sure, setSure] = useState(false), [auto, setAuto] = useState(autoGet());
+  const setOn = on => { const n = { on, last: on ? today() : '' }; autoSet(n); setAuto(n); toast(on ? 'Midnight auto-backup is on.' : 'Midnight auto-backup is off.'); };
+  const backup = () => saveFile('fortunenext-backup-' + today() + '.json', () => JSON.stringify(db, null, 1), toast);
+  const restore = e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return; const r = new FileReader();
+    r.onload = () => { try { const d = JSON.parse(r.result); if (!d || d.v !== 1 || !Array.isArray(d.rooms) || !Array.isArray(d.invoices)) throw new Error('bad'); d.inv = Object.assign({}, seed().inv, d.inv); d.raw = d.raw || []; d.purch = d.purch || []; d.recipes = d.recipes || {}; d.exp = d.exp || []; d.refs = d.refs || []; if (d.users.some(u => !u.pw)) d.users = db.users; replace(d); toast('Backup restored.'); } catch (x) { toast('That file is not a FortuneNEXT backup.'); } };
+    r.readAsText(f); e.target.value = '';
+  };
+  const clear = () => { save(d => { d.stays = []; d.invoices = []; d.seq = 0; d.seqs = {}; Object.keys(d.status).forEach(k => { d.status[k] = 'VC'; }); }); setSure(false); toast('All guests, bookings and invoices cleared.'); };
+  return html`<div class="grid lg:grid-cols-2 gap-4"><div class=${card + ' p-4 flex flex-col gap-3'}><div class="font-semibold">Backup and restore</div>
+      <div class="text-sm text-muted">Data lives in this browser only. Download a backup regularly and restore it on another computer. The backup file includes user passwords, so keep it private.</div>
+      <div class="flex flex-wrap gap-2 items-center"><button class=${btnP} onClick=${backup}><${Icon} n="download" /> Download backup (JSON)</button>
+        <button class=${btnS} id="pack-now" onClick=${() => runDaily(db, today(), toast)}><${Icon} n="download" /> Download backup + today's reports</button>
+        <label class=${btnS + ' cursor-pointer'}>Restore from backup<input id="restore-file" type="file" accept="application/json,.json" class="hidden" onChange=${restore} /></label></div>
+      <label class="flex items-start gap-2 text-sm border-t border-line pt-3"><input id="auto-on" type="checkbox" class="mt-1" checked=${auto.on} onChange=${e => setOn(e.target.checked)} />
+        <span><span class="font-medium">Automatic daily backup at 24:00</span><span class="block text-muted">At midnight the app downloads the full JSON backup and one Excel file with all reports (Sale, PLU, Item-wise, Invoice wise item sales, Guest details, Occupancy) for the day that just ended. It works only while this app is open in a browser. If it was closed at midnight, the files for the missed day are downloaded the next time you open it. Attach the files to an email to bnyrocks@gmail.com.</span></span></label></div>
+    <div class=${card + ' p-4 flex flex-col gap-3'}><div class="font-semibold">Clear transactions</div>
+      <div class="text-sm text-muted">Deletes all reservations, guests, folios and invoices, resets every room to Vacant Clean and restarts invoice numbering. Items, rooms, users and the invoice design are kept.</div>
+      ${sure ? html`<div class="flex flex-wrap gap-2 items-center"><span class="text-sm text-occ font-medium">This cannot be undone.</span><button class=${btnD} onClick=${clear}>Yes, clear everything</button><button class=${btnS} onClick=${() => setSure(false)}>Cancel</button></div>`
+        : html`<div><button class=${btnS + ' text-occ'} onClick=${() => setSure(true)}><${Icon} n="trash" /> Clear all transactions</button></div>`}</div></div>`;
+}
+
+function Depts({ db, save, toast }) {
+  const [n, setN] = useState(''), list = db.depts || [];
+  const add = () => { const v = n.trim(); if (!v) return toast('Enter a department name.'); if (list.some(x => x.toLowerCase() === v.toLowerCase())) return toast('That department already exists.');
+    save(d => { d.depts = (d.depts || []).concat([v]).sort((a, b) => a.localeCompare(b)); }); setN(''); toast('Department added.'); };
+  return html`<div class="max-w-xl"><${Title} icon="building">Departments<//>
+    <div class=${card + ' p-4 mb-4'}><div class="text-sm text-muted mb-3">These names fill the Department drop-down in Reservation & Check-In and Direct bill. Removing a department does not change bookings or invoices already saved.</div>
+      <div class="flex gap-2"><input id="dp-name" class=${inp} placeholder="Department name" value=${n} onInput=${e => setN(e.target.value)} onKeyDown=${e => { if (e.key === 'Enter') add(); }} /><button class=${btnP} onClick=${add}><${Icon} n="plus" /> Add</button></div></div>
+    <div class=${card}>${list.length ? list.map(x => html`<div key=${x} class="flex items-center justify-between px-4 py-2.5 border-b border-line last:border-0"><span>${x}</span>
+      <button class="text-occ" aria-label=${'Delete ' + x} onClick=${() => save(d => { d.depts = (d.depts || []).filter(y => y !== x); })}><${Icon} n="trash" /></button></div>`)
+      : html`<${Empty} icon="building" title="No departments yet" text="Add the departments that are billed, for example Operations, Finance, Maintenance." />`}</div></div>`;
+}
+function Refs({ db, save, toast }) {
+  const [n, setN] = useState(''), list = db.refs || [];
+  const add = () => { const v = n.trim(); if (!v) return toast('Enter a reference.'); if (list.some(x => x.toLowerCase() === v.toLowerCase())) return toast('That reference already exists.');
+    save(d => { d.refs = (d.refs || []).concat([v]).sort((a, b) => a.localeCompare(b)); }); setN(''); toast('Reference added.'); };
+  return html`<div class="max-w-xl"><${Title} icon="building">References<//>
+    <div class=${card + ' p-4 mb-4'}><div class="text-sm text-muted mb-3">These entries fill the Reference drop-down in Reservation & Check-In and Direct bill. Removing a reference does not change bookings or invoices already saved.</div>
+      <div class="flex gap-2"><input id="rf-name" class=${inp} placeholder="Reference (booking / PO / letter no.)" value=${n} onInput=${e => setN(e.target.value)} onKeyDown=${e => { if (e.key === 'Enter') add(); }} /><button class=${btnP} onClick=${add}><${Icon} n="plus" /> Add</button></div></div>
+    <div class=${card}>${list.length ? list.map(x => html`<div key=${x} class="flex items-center justify-between px-4 py-2.5 border-b border-line last:border-0"><span>${x}</span>
+      <button class="text-occ" aria-label=${'Delete ' + x} onClick=${() => save(d => { d.refs = (d.refs || []).filter(y => y !== x); })}><${Icon} n="trash" /></button></div>`)
+      : html`<${Empty} icon="building" title="No references yet" text="Add the references used on bookings, for example PO numbers, project codes or letter numbers." />`}</div></div>`;
+}
+function GuestMaster({ db, save, toast }) {
+  const empty = { name: '', phone: '', company: '', category: 'Employee', resident: 'Resident' };
+  const [f, setF] = useState(empty), [ed, setEd] = useState(null), [q, setQ] = useState(''), list = (db.guests || []).filter(g => !q || (g.name + g.phone + g.company).toLowerCase().includes(q.toLowerCase()));
+  const submit = () => { if (!f.name.trim()) return toast('Enter the guest name.');
+    save(d => { d.guests = d.guests || []; const rec = { ...f, name: f.name.trim() }; if (ed) Object.assign(d.guests.find(g => g.id === ed), rec); else d.guests.push({ id: uid(), ...rec }); });
+    toast(ed ? 'Guest updated.' : 'Guest saved.'); setF(empty); setEd(null); };
+  return html`<div><${Title} icon="users">Guest Master<//>
+    <div class=${card + ' p-4 mb-4'}><div class="text-sm text-muted mb-3">Saved guests appear in the Guest name box on Reservation & Check-In and fill the other details automatically. Bookings can also add guests here by ticking Save guest details.</div>
+      <div class="grid grid-cols-2 lg:grid-cols-6 gap-3">
+        <${Field} label="Guest name" cls="col-span-2"><input id="gm-name" class=${inp} value=${f.name} onInput=${e => setF({ ...f, name: e.target.value })} /><//>
+        <${Field} label="Phone"><input id="gm-phone" class=${inp} value=${f.phone} onInput=${e => setF({ ...f, phone: e.target.value })} /><//>
+        <${Field} label="Company"><input id="gm-company" class=${inp} value=${f.company} onInput=${e => setF({ ...f, company: e.target.value })} /><//>
+        <${Field} label="Category"><select id="gm-cat" class=${inp} value=${f.category} onChange=${e => setF({ ...f, category: e.target.value })}>${GUEST_CATS.map(c => html`<option key=${c}>${c}</option>`)}</select><//>
+        <${Field} label="Resident status"><select id="gm-res" class=${inp} value=${f.resident} onChange=${e => setF({ ...f, resident: e.target.value })}><option>Resident</option><option>Non-Resident</option></select><//></div>
+      <div class="flex gap-2 mt-3"><button class=${btnP} onClick=${submit}>${ed ? 'Save changes' : 'Add guest'}</button>${ed && html`<button class=${btnS} onClick=${() => { setEd(null); setF(empty); }}>Cancel</button>`}</div></div>
+    <div class=${card + ' scroll-x'}><div class="p-3 border-b border-line"><input id="gm-search" class=${inp + ' !w-64'} placeholder="Search saved guests" value=${q} onInput=${e => setQ(e.target.value)} /></div>
+      ${list.length ? html`<table class="w-full text-sm"><thead><tr>${['Guest', 'Phone', 'Company', 'Category', 'Resident status', ''].map(h => html`<th key=${h} class=${th}>${h}</th>`)}</tr></thead>
+        <tbody>${list.map(g => html`<tr key=${g.id}><td class=${td + ' font-medium'}>${g.name}</td><td class=${td}>${g.phone || '-'}</td><td class=${td}>${g.company || '-'}</td><td class=${td}>${g.category}</td><td class=${td}>${g.resident}</td>
+          <td class=${td + ' text-right whitespace-nowrap'}><button class=${btnS + ' !h-8'} onClick=${() => { setEd(g.id); setF({ name: g.name, phone: g.phone || '', company: g.company || '', category: g.category, resident: g.resident }); }}><${Icon} n="pencil" /> Edit</button>
+          <button class="text-occ ml-2" aria-label=${'Delete ' + g.name} onClick=${() => save(d => { d.guests = (d.guests || []).filter(x => x.id !== g.id); })}><${Icon} n="trash" /></button></td></tr>`)}</tbody></table>`
+      : html`<${Empty} icon="users" title="No saved guests yet" text="Tick Save guest details when you make a booking, or add a guest above." />`}</div></div>`;
+}
+
+/* ---------- settings (administrator only) ---------- */
+function Settings(props) {
+  const [tab, setTab] = useState('items');
+  const tabs = [['items', 'Item Master', 'food', Items], ['rooms', 'Rooms', 'bed', Rooms], ['depts', 'Departments', 'building', Depts], ['refs', 'References', 'list', Refs], ['guests', 'Guest Master', 'users', GuestMaster], ['users', 'Users & Permissions', 'users', Users], ['designer', 'Invoice Designer', 'designer', Designer], ['data', 'Backup & Data', 'settings', DataTab]];
+  const Cur = tabs.find(t => t[0] === tab)[3];
+  return html`<div><div class="flex items-center gap-2 mb-3 text-xs uppercase tracking-wide text-muted"><${Icon} n="lock" size=${14} /> Administrator settings</div>
+    <div class="flex flex-wrap gap-1 mb-5 border-b border-line">${tabs.map(t => html`<button key=${t[0]} onClick=${() => setTab(t[0])} class=${'h-10 px-4 text-sm flex items-center gap-2 border-b-2 -mb-px ' + (tab === t[0] ? 'border-accent text-accent font-semibold' : 'border-transparent text-muted hover:text-ink')}><${Icon} n=${t[2]} />${t[1]}</button>`)}</div>
+    <${Cur} ...${props} /></div>`;
+}
+
+/* ---------- shell ---------- */
+const ADMIN_ONLY = ['voidInvoice', 'settings'];
+/* ---------- production, recipes & profit and loss ---------- */
+const RAW_UNITS = ['kg', 'g', 'l', 'ml', 'pcs', 'dozen', 'pack'];
+const UNIT_MAP = { kg: 'kg', kgs: 'kg', kilo: 'kg', kilogram: 'kg', kilograms: 'kg', g: 'g', gm: 'g', gms: 'g', gram: 'g', grams: 'g', l: 'l', lt: 'l', ltr: 'l', ltrs: 'l', litre: 'l', litres: 'l', liter: 'l', liters: 'l', ml: 'ml', millilitre: 'ml', milliliter: 'ml', pcs: 'pcs', pc: 'pcs', piece: 'pcs', pieces: 'pcs', nos: 'pcs', no: 'pcs', each: 'pcs', unit: 'pcs', units: 'pcs', dozen: 'dozen', doz: 'dozen', dz: 'dozen', pack: 'pack', packs: 'pack', packet: 'pack', packets: 'pack', pkt: 'pack' };
+const avgCost = (db, rid, upto) => { let q = 0, a = 0, q2 = 0, a2 = 0; (db.purch || []).forEach(p => { if (p.rawId !== rid) return; q2 += p.qty; a2 += p.qty * p.price; if (!upto || p.date <= upto) { q += p.qty; a += p.qty * p.price; } }); return q ? a / q : (q2 ? a2 / q2 : ((db.raw || []).find(r => r.id === rid) || {}).cost || 0); };
+const recipeCost = (db, itemId, upto) => { const r = (db.recipes || {})[itemId] || []; let c = 0, miss = 0; r.forEach(l => { const u = avgCost(db, l.rawId, upto); if (!u) miss++; c += l.qty * u; }); return { cost: c, n: r.length, miss }; };
+const soldLines = (db, from, to) => db.invoices.filter(i => i.status === 'final' && (!from || (i.finalDate || i.date) >= from) && (!to || (i.finalDate || i.date) <= to)).flatMap(i => i.lines);
+const ProdTB = ({ heads, nf = 1, children }) => html`<div class="scroll-x"><table class="w-full text-sm"><thead><tr>${heads.map((h, i) => html`<th key=${i} class=${th + (i >= nf ? ' text-right' : '')}>${h}</th>`)}</tr></thead><tbody>${children}</tbody></table></div>`;
+const f2 = n => (Number(n) || 0).toFixed(2);
+function Production({ db, save, toast }) {
+  const [tab, setTab] = useState('raw'), [from, setFrom] = useState(today().slice(0, 8) + '01'), [to, setTo] = useState(today()), [cat, setCat] = useState('All');
+  const [rm, setRm] = useState(null), [pf, setPf] = useState({ date: today(), supplier: '', billNo: '', rawId: '', qty: '', price: '' }), [ef, setEf] = useState({ date: today(), head: '', amt: '', note: '' }), [ri, setRi] = useState(''), [rsq, setRsq] = useState({});
+  const raw = db.raw || [], purch = db.purch || [], exps = db.exp || [], rec = db.recipes || {};
+  const rawBy = id => raw.find(r => r.id === id) || { name: '(deleted)', unit: '' };
+  const inR = d => d >= from && d <= to;
+  // consumption estimate (all final invoices to date)
+  const used = {}; soldLines(db).forEach(l => (rec[l.itemId] || []).forEach(x => { used[x.rawId] = (used[x.rawId] || 0) + x.qty * l.qty; }));
+  const bought = {}; purch.forEach(p => { bought[p.rawId] = (bought[p.rawId] || 0) + p.qty; });
+  const dlBar = t => html`<button class=${btnS} disabled=${!t.rows.length} onClick=${() => saveFile(t.name.replace(/[^a-z]+/gi, '-').toLowerCase() + '_' + from + '_to_' + to + '.xlsx', () => xlsxBytes([[t.name.slice(0, 31), [[db.inv.org], [t.name], [t.sub || ('From ' + fmtD(from) + ' to ' + fmtD(to))], [], t.heads].concat(t.rows.map(r => r.map((v, i) => (i >= t.numFrom && v !== '' && !isNaN(v) ? +v : v))))]]), toast)}><${Icon} n="download" /> Excel</button>
+    <button class=${btnS} disabled=${!t.rows.length} onClick=${() => saveFile(t.name.replace(/[^a-z]+/gi, '-').toLowerCase() + '_' + from + '_to_' + to + '.pdf', () => tablePdf(t, from, to, db.inv), toast)}><${Icon} n="download" /> PDF</button>`;
+  const range = html`<${Field} label="From"><input id="pr-from" type="date" class=${inp + ' !w-40'} value=${from} onChange=${e => setFrom(e.target.value || from)} /><//><${Field} label="To"><input id="pr-to" type="date" class=${inp + ' !w-40'} value=${to} onChange=${e => setTo(e.target.value || to)} /><//>`;
+  /* ----- raw items ----- */
+  const saveRaw = () => {
+    const n = rm.name.trim(); if (!n) return toast('Enter the raw item name.');
+    if (raw.some(r => r.id !== rm.id && r.name.toLowerCase() === n.toLowerCase())) return toast('A raw item with this name already exists.');
+    const cost = rm.cost === '' || rm.cost == null ? 0 : +rm.cost; if (!(cost >= 0)) return toast('Enter a valid cost.');
+    save(d => { d.raw = d.raw || []; const sup = (rm.supplier || '').trim(); if (rm.id) { const r = d.raw.find(x => x.id === rm.id); r.name = n; r.unit = rm.unit; r.cost = cost; r.supplier = sup; } else d.raw.push({ id: uid(), name: n, unit: rm.unit, cost, supplier: sup }); }); setRm(null); toast('Raw item saved.');
+  };
+  const upload = e => {
+    const file = e.target.files && e.target.files[0]; e.target.value = ''; if (!file) return;
+    if (typeof XLSX === 'undefined' || !XLSX.read) return toast('The Excel reader did not load. Check the internet connection and reload.');
+    const fr = new FileReader();
+    fr.onerror = () => toast('Could not read that file.');
+    fr.onload = () => {
+      try {
+        const wb = XLSX.read(new Uint8Array(fr.result), { type: 'array' }), rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' }).filter(r => r.some(c => String(c).trim() !== ''));
+        if (!rows.length) return toast('The file has no rows.');
+        const hd = rows[0].map(c => String(c).trim().toLowerCase()), used = [];
+        const find = re => { const i = hd.findIndex((h, k) => !used.includes(k) && re.test(h)); if (i >= 0) used.push(i); return i; };
+        const ui = find(/unit|uom|measure/), ci = find(/cost|rate|price/), si = find(/supplier|vendor/), ni = find(/name|item|material|raw/), hasH = ni >= 0 || ui >= 0 || ci >= 0 || si >= 0;
+        const nc = ni >= 0 ? ni : 0, uc = hasH ? ui : 1, cc = hasH ? ci : 2, sc = hasH ? si : 3, data = hasH ? rows.slice(1) : rows;
+        const have = new Set(raw.map(r => r.name.toLowerCase())), add = []; let dup = 0, bad = 0, noUnit = 0;
+        data.forEach(r => {
+          const g = k => (k >= 0 && r[k] != null ? String(r[k]).trim() : '');
+          const n = g(nc), u0 = g(uc).toLowerCase().replace(/\./g, ''), cs = g(cc).replace(/[₹,\s]/g, ''), cost = cs === '' ? 0 : +cs;
+          if (!n) return; if (have.has(n.toLowerCase())) { dup++; return; }
+          let u = UNIT_MAP[u0]; if (!u0) { u = 'kg'; noUnit++; } else if (!u) { bad++; return; }
+          if (!(cost >= 0)) { bad++; return; }
+          have.add(n.toLowerCase()); add.push({ id: uid(), name: n, unit: u, cost, supplier: g(sc) });
+        });
+        if (add.length) save(d => { d.raw = (d.raw || []).concat(add); });
+        toast('Upload done: ' + add.length + ' raw item(s) added' + (dup ? ', ' + dup + ' already existed' : '') + (bad ? ', ' + bad + ' skipped for an unknown unit or invalid cost' : '') + (noUnit ? ', ' + noUnit + ' had no unit so kg was used' : '') + '.');
+      } catch (err) { toast('Could not read that Excel file. Use .xlsx or .csv with the columns Raw item and Unit.'); }
+    };
+    fr.readAsArrayBuffer(file);
+  };
+  const template = () => saveFile('raw-items-template.xlsx', () => xlsxBytes([['Raw items', [['Raw item', 'Unit', 'Cost', 'Supplier'], ['Basmati rice', 'kg', 85, 'Sharma Traders'], ['Cooking oil', 'l', 140, 'City Oil Mart'], ['Eggs', 'dozen', 78, '']], [30, 10, 10, 24]]]), toast);
+  const delRaw = r => { if (purch.some(p => p.rawId === r.id) || Object.values(rec).some(l => l.some(x => x.rawId === r.id))) return toast('This item is used in purchases or recipes, so it cannot be deleted.'); save(d => { d.raw = d.raw.filter(x => x.id !== r.id); }); };
+  const rawView = html`<div class=${card}>
+    <div class="flex items-center justify-between p-3 border-b border-line"><div class="text-sm text-muted">Raw materials you buy. Upload an Excel/CSV with the columns Raw item, Unit, Cost and Supplier (Cost and Supplier are optional) to add many at once. A cost entered here is used until real purchases set the average. Average cost comes from the purchases you enter. Stock is an estimate: purchased minus what the recipes say was used for sales.</div><div class="flex flex-wrap gap-2 shrink-0"><button class=${btnS} onClick=${template}><${Icon} n="download" /> Template</button><label class=${btnS + ' cursor-pointer'}><${Icon} n="plus" /> UPLOAD EXCEL<input id="raw-upload" type="file" accept=".xlsx,.xls,.csv" class="hidden" onChange=${upload} /></label><button class=${btnP} onClick=${() => setRm({ name: '', unit: 'kg', cost: '', supplier: '' })}><${Icon} n="plus" /> Add raw item</button></div></div>
+    ${raw.length ? html`<${ProdTB} heads=${['Raw item', 'Unit', 'Supplier', 'Cost / unit', 'Avg cost / unit', 'Purchased', 'Used (est.)', 'Stock (est.)', 'Stock value', '']} nf=${3}>${raw.map(r => { const st = (bought[r.id] || 0) - (used[r.id] || 0), u = avgCost(db, r.id);
+      return html`<tr key=${r.id}><td class=${td + ' font-medium'}>${r.name}</td><td class=${td}>${r.unit}</td><td class=${td}>${r.supplier || '-'}</td><td class=${td + ' num text-right'}>${r.cost ? f2(r.cost) : '-'}</td><td class=${td + ' num text-right'}>${u ? f2(u) : html`<span class="text-dirty">no price</span>`}${u && !bought[r.id] ? html`<span class="block text-[10px] text-muted">from cost</span>` : ''}</td><td class=${td + ' num text-right'}>${+(bought[r.id] || 0).toFixed(3)}</td><td class=${td + ' num text-right'}>${+(used[r.id] || 0).toFixed(3)}</td><td class=${td + ' num text-right ' + (st < 0 ? 'text-occ' : '')}>${+st.toFixed(3)}</td><td class=${td + ' num text-right'}>${f2(Math.max(st, 0) * u)}</td>
+        <td class=${td + ' text-right whitespace-nowrap'}><button class=${btnS + ' !h-8'} aria-label=${'Edit ' + r.name} onClick=${() => setRm({ id: r.id, name: r.name, unit: r.unit, cost: r.cost || '', supplier: r.supplier || '' })}><${Icon} n="pencil" /></button> <button class=${btnS + ' !h-8'} aria-label=${'Delete ' + r.name} onClick=${() => delRaw(r)}><${Icon} n="trash" /></button></td></tr>`; })}<//>`
+      : html`<${Empty} icon="food" title="No raw items yet" text="Add raw materials such as rice, oil or chicken, then record purchases." />`}</div>`;
+  /* ----- purchases ----- */
+  const addPurch = () => {
+    const q = +pf.qty, pr = +pf.price; if (!pf.rawId) return toast('Choose the raw item.'); if (!(q > 0) || !(pr >= 0) || pf.price === '') return toast('Enter quantity and unit price.');
+    save(d => { d.purch = d.purch || []; d.purch.push({ id: uid(), date: pf.date || today(), supplier: pf.supplier.trim(), billNo: pf.billNo.trim(), rawId: pf.rawId, qty: q, price: pr }); });
+    setPf(p => ({ ...p, qty: '', price: '', billNo: '' })); toast('Purchase added.');
+  };
+  const pRows = purch.filter(p => inR(p.date)).sort((a, b) => b.date.localeCompare(a.date));
+  const pTab = { name: 'Purchase register', numFrom: 4, heads: ['Date', 'Supplier', 'Bill no.', 'Raw item', 'Qty', 'Unit', 'Unit price', 'Amount'], rows: pRows.map(p => [fmtD(p.date), p.supplier, p.billNo, rawBy(p.rawId).name, p.qty, rawBy(p.rawId).unit, f2(p.price), f2(p.qty * p.price)]).concat(pRows.length ? [['Total', '', '', '', '', '', '', f2(pRows.reduce((a, p) => a + p.qty * p.price, 0))]] : []) };
+  const purView = html`<div class="flex flex-col gap-4"><div class=${card + ' p-3'}><div class="font-semibold mb-2">Add purchase</div>
+    ${raw.length ? html`<div class="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-8 gap-2 items-end">
+      <${Field} label="Date"><input id="pu-date" type="date" class=${inp} value=${pf.date} onChange=${e => setPf({ ...pf, date: e.target.value })} /><//>
+      <${Field} label="Supplier"><input id="pu-sup" class=${inp} value=${pf.supplier} onInput=${e => setPf({ ...pf, supplier: e.target.value })} /><//>
+      <${Field} label="Bill no."><input id="pu-bill" class=${inp} value=${pf.billNo} onInput=${e => setPf({ ...pf, billNo: e.target.value })} /><//>
+      <${Field} label="Raw item" cls="col-span-2"><select id="pu-raw" class=${inp} value=${pf.rawId} onChange=${e => { const r = raw.find(x => x.id === e.target.value); setPf({ ...pf, rawId: e.target.value, supplier: r ? (r.supplier || '') : pf.supplier, price: r ? (r.cost ? String(r.cost) : '') : pf.price }); }}><option value="">Select…</option>${raw.map(r => html`<option key=${r.id} value=${r.id}>${r.name} (${r.unit})</option>`)}</select><//>
+      <${Field} label=${'Quantity' + (pf.rawId ? ' (' + rawBy(pf.rawId).unit + ')' : '')}><input id="pu-qty" type="number" min="0" step="any" class=${inp} value=${pf.qty} onInput=${e => setPf({ ...pf, qty: e.target.value })} /><//>
+      <${Field} label="Unit price"><input id="pu-price" type="number" min="0" step="any" class=${inp} value=${pf.price} onInput=${e => setPf({ ...pf, price: e.target.value })} /><//>
+      <div class="flex items-end gap-2"><div class="text-sm pb-2 num whitespace-nowrap">= ${money((+pf.qty || 0) * (+pf.price || 0))}</div><button class=${btnP} onClick=${addPurch}><${Icon} n="plus" /> Add</button></div></div>`
+      : html`<div class="text-sm text-muted">Add raw items first (Raw items tab).</div>`}</div>
+    <div class=${card}><div class="flex flex-wrap items-end gap-3 p-3 border-b border-line">${range}<div class="ml-auto flex gap-2">${dlBar(pTab)}</div></div>
+      ${pRows.length ? html`<${ProdTB} heads=${pTab.heads.concat([''])} nf=${4}>${pRows.map(p => html`<tr key=${p.id}><td class=${td + ' whitespace-nowrap'}>${fmtD(p.date)}</td><td class=${td}>${p.supplier || '-'}</td><td class=${td}>${p.billNo || '-'}</td><td class=${td}>${rawBy(p.rawId).name}</td><td class=${td + ' num text-right'}>${p.qty}</td><td class=${td + ' text-right'}>${rawBy(p.rawId).unit}</td><td class=${td + ' num text-right'}>${f2(p.price)}</td><td class=${td + ' num text-right'}>${f2(p.qty * p.price)}</td>
+        <td class=${td + ' text-right'}><button class=${btnS + ' !h-8'} aria-label="Delete purchase" onClick=${() => save(d => { d.purch = d.purch.filter(x => x.id !== p.id); })}><${Icon} n="trash" /></button></td></tr>`)}
+        <tr class="bg-slate-50 font-semibold"><td class=${td} colspan="7">Total</td><td class=${td + ' num text-right'}>${f2(pRows.reduce((a, p) => a + p.qty * p.price, 0))}</td><td class=${td}></td></tr><//>`
+        : html`<${Empty} icon="list" title="No purchases in this range" text="Add a purchase above or change the dates." />`}</div></div>`;
+  /* ----- recipes ----- */
+  const sel = db.items.find(i => i.id === ri), lines = sel ? (rec[sel.id] || []) : [];
+  const rc = sel ? recipeCost(db, sel.id, today()) : null;
+  const setLine = (idx, k, v) => save(d => { d.recipes = d.recipes || {}; d.recipes[sel.id][idx][k] = v; });
+  const addLine = () => save(d => { d.recipes = d.recipes || {}; (d.recipes[sel.id] = d.recipes[sel.id] || []).push({ rawId: '', qty: 0 }); });
+  const delLine = idx => { save(d => { d.recipes[sel.id].splice(idx, 1); }); setRsq({}); };
+  const recView = html`<div class="grid lg:grid-cols-3 gap-4"><div class=${card + ' lg:col-span-1 max-h-[70vh] overflow-y-auto'}>
+      ${db.items.length ? db.items.map(i => { const c = recipeCost(db, i.id, today()); return html`<button key=${i.id} class=${'w-full text-left px-3 py-2 border-b border-line flex items-center justify-between gap-2 ' + (ri === i.id ? 'bg-accent/10' : 'bg-white')} onClick=${() => setRi(i.id)}>
+        <span class="min-w-0"><span class="block font-medium truncate">${i.name}</span><span class="block text-xs text-muted">${catLabel(i.cat)} · Price ${f2(i.rate)}</span></span><span class=${'text-xs shrink-0 ' + (c.n ? (c.miss ? 'text-dirty' : 'text-vc') : 'text-muted')}>${c.n ? 'Cost ' + f2(c.cost) : 'No recipe'}</span></button>`; })
+        : html`<${Empty} icon="food" title="No sale items" text="Add items in Settings → Item master first." />`}</div>
+    <div class=${card + ' lg:col-span-2 p-4'}>${sel ? html`<div class="font-semibold text-lg">${sel.name}</div><div class="text-sm text-muted mb-3">Raw materials used to make 1 unit (portion) sold at ${money(sel.rate)}. Quantities are in each raw item's own unit.</div>
+      ${lines.length ? html`<${ProdTB} heads=${['Raw item', 'Qty per unit', 'Unit', 'Avg cost', 'Cost', '']} nf=${1}>${lines.map((l, idx) => { const u = avgCost(db, l.rawId, today()); return html`<tr key=${idx}><td class=${td}>${(() => { const q = (rsq[idx] || '').trim().toLowerCase(), opts = raw.filter(r => !q || r.name.toLowerCase().includes(q) || (r.supplier || '').toLowerCase().includes(q)), pick = v => { setLine(idx, 'rawId', v); setRsq(m => ({ ...m, [idx]: '' })); };
+          return html`<select aria-label=${'Ingredient ' + (idx + 1)} class=${inp} size=${q ? Math.min(6, opts.length + 1) : 1} style=${q ? { height: 'auto' } : undefined} value=${l.rawId} onChange=${e => pick(e.target.value)}><option value="">${q && !opts.length ? 'No match' : 'Select…'}</option>${opts.map(r => html`<option key=${r.id} value=${r.id}>${r.name} (${r.unit})</option>`)}</select>
+          <input aria-label=${'Search raw item ' + (idx + 1)} type="search" class=${inp + ' mt-1 !h-8'} placeholder="Search raw item…" value=${rsq[idx] || ''} onInput=${e => setRsq(m => ({ ...m, [idx]: e.target.value }))} onKeyDown=${e => { if (e.key === 'Enter' && opts.length) { e.preventDefault(); pick(opts[0].id); } }} />`; })()}</td>
+        <td class=${td}><input aria-label=${'Quantity ' + (idx + 1)} type="number" min="0" step="any" class=${inp + ' !w-28 text-right'} value=${l.qty || ''} onInput=${e => setLine(idx, 'qty', +e.target.value || 0)} /></td><td class=${td + ' text-right'}>${rawBy(l.rawId).unit}</td><td class=${td + ' num text-right'}>${u ? f2(u) : html`<span class="text-dirty">-</span>`}</td><td class=${td + ' num text-right'}>${f2(l.qty * u)}</td>
+        <td class=${td + ' text-right'}><button class=${btnS + ' !h-8'} aria-label=${'Remove ingredient ' + (idx + 1)} onClick=${() => delLine(idx)}><${Icon} n="trash" /></button></td></tr>`; })}<//>` : html`<div class="text-sm text-muted mb-2">No ingredients yet.</div>`}
+      <div class="mt-3"><button class=${btnS} id="add-ing" disabled=${!raw.length} onClick=${addLine}><${Icon} n="plus" /> Add ingredient</button>${!raw.length && html` <span class="text-xs text-muted">Add raw items first.</span>`}</div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">${[['Recipe cost', money(rc.cost)], ['Selling price', money(sel.rate)], ['Food cost %', sel.rate ? (rc.cost / sel.rate * 100).toFixed(1) + '%' : '-'], ['Margin', money(sel.rate - rc.cost)]].map(x => html`<div key=${x[0]} class="border border-line rounded p-2"><div class="text-xs text-muted">${x[0]}</div><div class="font-semibold num" id=${'rc-' + x[0].replace(/\W/g, '')}>${x[1]}</div></div>`)}</div>
+      ${rc.miss > 0 && html`<div class="text-xs text-dirty mt-2">${rc.miss} ingredient(s) have no purchase price yet, so the cost is understated.</div>`}` : html`<${Empty} icon="food" title="Choose a sale item" text="Pick an item on the left to build its recipe." />`}</div></div>`;
+  /* ----- food cost ----- */
+  const sold = {}; soldLines(db, from, to).forEach(l => { const s = sold[l.itemId] || (sold[l.itemId] = { qty: 0, sales: 0 }); s.qty += l.qty; s.sales += l.qty * l.rate; });
+  const fcItems = db.items.filter(i => cat === 'All' || i.cat === cat);
+  const fcData = fcItems.map(i => { const c = recipeCost(db, i.id, to), s = sold[i.id] || { qty: 0, sales: 0 }; return { i, c, s, cos: s.qty * c.cost }; });
+  const fcTab = { name: 'Food cost report' + (cat === 'All' ? '' : ' - ' + catLabel(cat)), numFrom: 3, heads: ['Item', 'Category', 'Recipe', 'Selling price', 'Recipe cost', 'Food cost %', 'Margin', 'Qty sold', 'Sales', 'Cost of sales', 'Gross profit'],
+    rows: fcData.map(x => [x.i.name, catLabel(x.i.cat), x.c.n ? 'Yes' : 'No', f2(x.i.rate), f2(x.c.cost), x.i.rate && x.c.n ? (x.c.cost / x.i.rate * 100).toFixed(1) : '', f2(x.i.rate - x.c.cost), x.s.qty, f2(x.s.sales), f2(x.cos), f2(x.s.sales - x.cos)])
+      .concat(fcData.length ? [['Total', '', '', '', '', '', '', fcData.reduce((a, x) => a + x.s.qty, 0), f2(fcData.reduce((a, x) => a + x.s.sales, 0)), f2(fcData.reduce((a, x) => a + x.cos, 0)), f2(fcData.reduce((a, x) => a + x.s.sales - x.cos, 0))]] : []) };
+  const fcView = html`<div class=${card}><div class="flex flex-wrap items-end gap-3 p-3 border-b border-line">${range}<${Field} label="Category"><select id="fc-cat" class=${inp + ' !w-44'} value=${cat} onChange=${e => setCat(e.target.value)}><option value="All">All items</option>${CATS.map(c => html`<option key=${c} value=${c}>${catLabel(c)}</option>`)}</select><//>
+      <div class="ml-auto flex gap-2">${dlBar(fcTab)}</div></div>
+    <div class="px-3 pt-2 text-xs text-muted">Recipe cost uses the average purchase price up to the end date. Sales are final invoices in the range, excluding tax. Items without a recipe show no cost.</div>
+    ${fcData.length ? html`<${ProdTB} heads=${fcTab.heads} nf=${3}>${fcData.map(x => html`<tr key=${x.i.id}><td class=${td + ' font-medium'}>${x.i.name}</td><td class=${td}>${catLabel(x.i.cat)}</td><td class=${td}>${x.c.n ? (x.c.miss ? html`<span class="text-dirty">Price missing</span>` : 'Yes') : html`<span class="text-muted">No</span>`}</td><td class=${td + ' num text-right'}>${f2(x.i.rate)}</td><td class=${td + ' num text-right'}>${f2(x.c.cost)}</td><td class=${td + ' num text-right'}>${x.i.rate && x.c.n ? (x.c.cost / x.i.rate * 100).toFixed(1) + '%' : '-'}</td><td class=${td + ' num text-right'}>${f2(x.i.rate - x.c.cost)}</td><td class=${td + ' num text-right'}>${x.s.qty}</td><td class=${td + ' num text-right'}>${f2(x.s.sales)}</td><td class=${td + ' num text-right'}>${f2(x.cos)}</td><td class=${td + ' num text-right'}>${f2(x.s.sales - x.cos)}</td></tr>`)}
+      <tr class="bg-slate-50 font-semibold"><td class=${td} colspan="7">Total</td><td class=${td + ' num text-right'}>${fcData.reduce((a, x) => a + x.s.qty, 0)}</td><td class=${td + ' num text-right'}>${f2(fcData.reduce((a, x) => a + x.s.sales, 0))}</td><td class=${td + ' num text-right'}>${f2(fcData.reduce((a, x) => a + x.cos, 0))}</td><td class=${td + ' num text-right'}>${f2(fcData.reduce((a, x) => a + x.s.sales - x.cos, 0))}</td></tr><//>`
+      : html`<${Empty} icon="food" title="No items" text="Add items in Settings → Item master." />`}</div>`;
+  /* ----- expenses ----- */
+  const addExp = () => { const a = +ef.amt; if (!ef.head.trim()) return toast('Enter the expense head.'); if (!(a > 0)) return toast('Enter the amount.'); save(d => { d.exp = d.exp || []; d.exp.push({ id: uid(), date: ef.date || today(), head: ef.head.trim(), amt: a, note: ef.note.trim() }); }); setEf(p => ({ ...p, amt: '', note: '' })); toast('Expense added.'); };
+  const eRows = exps.filter(e => inR(e.date)).sort((a, b) => b.date.localeCompare(a.date));
+  const eTab = { name: 'Expense register', numFrom: 3, heads: ['Date', 'Head', 'Note', 'Amount'], rows: eRows.map(e => [fmtD(e.date), e.head, e.note, f2(e.amt)]).concat(eRows.length ? [['Total', '', '', f2(eRows.reduce((a, e) => a + e.amt, 0))]] : []) };
+  const heads = [...new Set(['Salaries', 'Electricity', 'Rent', 'Gas / fuel', 'Maintenance', 'Housekeeping', 'Other'].concat(exps.map(e => e.head)))];
+  const expView = html`<div class="flex flex-col gap-4"><div class=${card + ' p-3'}><div class="font-semibold mb-2">Add operating expense</div><div class="grid grid-cols-2 md:grid-cols-5 gap-2 items-end">
+      <${Field} label="Date"><input id="ex-date" type="date" class=${inp} value=${ef.date} onChange=${e => setEf({ ...ef, date: e.target.value })} /><//>
+      <${Field} label="Head"><input id="ex-head" list="ex-heads" class=${inp} value=${ef.head} onInput=${e => setEf({ ...ef, head: e.target.value })} /><datalist id="ex-heads">${heads.map(h => html`<option key=${h} value=${h} />`)}</datalist><//>
+      <${Field} label="Amount"><input id="ex-amt" type="number" min="0" step="any" class=${inp} value=${ef.amt} onInput=${e => setEf({ ...ef, amt: e.target.value })} /><//>
+      <${Field} label="Note"><input id="ex-note" class=${inp} value=${ef.note} onInput=${e => setEf({ ...ef, note: e.target.value })} /><//>
+      <button class=${btnP} onClick=${addExp}><${Icon} n="plus" /> Add</button></div></div>
+    <div class=${card}><div class="flex flex-wrap items-end gap-3 p-3 border-b border-line">${range}<div class="ml-auto flex gap-2">${dlBar(eTab)}</div></div>
+      ${eRows.length ? html`<${ProdTB} heads=${eTab.heads.concat([''])} nf=${3}>${eRows.map(e => html`<tr key=${e.id}><td class=${td + ' whitespace-nowrap'}>${fmtD(e.date)}</td><td class=${td}>${e.head}</td><td class=${td}>${e.note || '-'}</td><td class=${td + ' num text-right'}>${f2(e.amt)}</td><td class=${td + ' text-right'}><button class=${btnS + ' !h-8'} aria-label="Delete expense" onClick=${() => save(d => { d.exp = d.exp.filter(x => x.id !== e.id); })}><${Icon} n="trash" /></button></td></tr>`)}
+        <tr class="bg-slate-50 font-semibold"><td class=${td} colspan="3">Total</td><td class=${td + ' num text-right'}>${f2(eRows.reduce((a, e) => a + e.amt, 0))}</td><td class=${td}></td></tr><//>`
+        : html`<${Empty} icon="list" title="No expenses in this range" text="Add salaries, power, rent and other running costs." />`}</div></div>`;
+  /* ----- profit & loss ----- */
+  const pl = (() => {
+    const sl = soldLines(db, from, to), byCat = {}; let noRec = 0, noPrice = 0;
+    sl.forEach(l => { const b = byCat[l.cat] || (byCat[l.cat] = { sales: 0, cost: 0 }), c = recipeCost(db, l.itemId, to); b.sales += l.qty * l.rate; b.cost += l.qty * c.cost; if (!c.n) noRec++; else if (c.miss) noPrice++; });
+    const cats = CATS.filter(k => byCat[k]).concat(Object.keys(byCat).filter(k => !CATS.includes(k)));
+    const sales = cats.reduce((a, k) => a + byCat[k].sales, 0), cogs = cats.reduce((a, k) => a + byCat[k].cost, 0), gp = sales - cogs;
+    const eb = {}; eRows.forEach(e => { eb[e.head] = (eb[e.head] || 0) + e.amt; }); const heads2 = Object.keys(eb).sort(), exp = heads2.reduce((a, k) => a + eb[k], 0), np = gp - exp;
+    const pur = pRows.reduce((a, p) => a + p.qty * p.price, 0);
+    const R = [['SALES (excluding tax)', '', 'h']].concat(cats.map(k => ['  ' + catLabel(k), f2(byCat[k].sales)]), [['Total sales', f2(sales), 't'], ['COST OF GOODS SOLD (from recipes)', '', 'h']], cats.map(k => ['  ' + catLabel(k), f2(byCat[k].cost)]), [['Total cost of goods sold', f2(cogs), 't'], ['GROSS PROFIT', f2(gp), 't'], ['  Gross margin %', sales ? (gp / sales * 100).toFixed(1) + '%' : '-'], ['OPERATING EXPENSES', '', 'h']], heads2.map(k => ['  ' + k, f2(eb[k])]), [['Total operating expenses', f2(exp), 't'], [np >= 0 ? 'NET PROFIT' : 'NET LOSS', f2(np), 't'], ['  Net margin %', sales ? (np / sales * 100).toFixed(1) + '%' : '-'], ['Memo: raw material purchases in period', f2(pur)]]);
+    return { R, sales, cogs, gp, exp, np, noRec, noPrice };
+  })();
+  const plTab = { name: 'Profit and loss report', numFrom: 1, heads: ['Particulars', 'Amount'], rows: pl.R.map(r => [r[0], r[1]]) };
+  const plView = html`<div class=${card}><div class="flex flex-wrap items-end gap-3 p-3 border-b border-line">${range}<div class="ml-auto flex gap-2">${dlBar(plTab)}</div></div>
+    <div class="p-3 max-w-2xl"><table class="w-full text-sm"><tbody>${pl.R.map((r, k) => html`<tr key=${k} class=${r[2] === 'h' ? 'bg-slate-50 font-semibold' : r[2] === 't' ? 'font-semibold border-t border-line' : ''}><td class="px-3 py-1.5 whitespace-pre">${r[0]}</td><td class=${'px-3 py-1.5 num text-right ' + (r[0].includes('NET') && pl.np < 0 ? 'text-occ' : '')} id=${r[0].startsWith('NET') ? 'pl-net' : r[0] === 'GROSS PROFIT' ? 'pl-gross' : undefined}>${r[1]}</td></tr>`)}</tbody></table>
+      ${(pl.noRec > 0 || pl.noPrice > 0) && html`<div class="text-xs text-dirty mt-3">${pl.noRec > 0 ? pl.noRec + ' sold line(s) belong to items with no recipe, so their cost is counted as zero. ' : ''}${pl.noPrice > 0 ? pl.noPrice + ' sold line(s) use recipes with ingredients that have no purchase price yet.' : ''} Complete the recipes and purchases for an accurate profit.</div>`}
+      <div class="text-xs text-muted mt-3">Cost of goods sold = quantity sold × recipe cost at average purchase price. Tax collected on invoices is not income and is left out.</div></div></div>`;
+  const TABS = [['raw', 'Raw items'], ['purch', 'Purchases'], ['rec', 'Recipes'], ['fc', 'Food cost'], ['exp', 'Expenses'], ['pl', 'Profit & Loss']];
+  return html`<div><${Title} icon="prod">Production & Costing<//>
+    <div class="flex flex-wrap rounded border border-line overflow-hidden w-fit mb-4">${TABS.map(v => html`<button key=${v[0]} class=${'h-9 px-3 text-sm ' + (tab === v[0] ? 'bg-accent text-white' : 'bg-white')} onClick=${() => setTab(v[0])}>${v[1]}</button>`)}</div>
+    ${{ raw: rawView, purch: purView, rec: recView, fc: fcView, exp: expView, pl: plView }[tab]}
+    ${rm && html`<${Modal} onClose=${() => setRm(null)}><div class="p-5 flex flex-col gap-3"><div class="font-semibold text-lg">${rm.id ? 'Edit raw item' : 'Add raw item'}</div>
+      <${Field} label="Name"><input id="rm-name" class=${inp} value=${rm.name} onInput=${e => setRm({ ...rm, name: e.target.value })} autofocus /><//>
+       <${Field} label=${'Cost per ' + (rm.unit || 'unit') + ' (optional)'}><input id="rm-cost" type="number" min="0" step="any" class=${inp} value=${rm.cost} onInput=${e => setRm({ ...rm, cost: e.target.value })} /><//>
+      <${Field} label="Supplier (optional)"><input id="rm-sup" list="rm-sups" class=${inp} value=${rm.supplier || ''} onInput=${e => setRm({ ...rm, supplier: e.target.value })} /><datalist id="rm-sups">${[...new Set(raw.map(r => r.supplier).concat(purch.map(p => p.supplier)).filter(Boolean))].map(x => html`<option key=${x} value=${x} />`)}</datalist><//>
+      <${Field} label="Unit of measure"><select id="rm-unit" class=${inp} value=${rm.unit} onChange=${e => setRm({ ...rm, unit: e.target.value })}>${RAW_UNITS.map(u => html`<option key=${u} value=${u}>${u}</option>`)}</select><//>
+      <div class="flex justify-end gap-2"><button class=${btnS} onClick=${() => setRm(null)}>Cancel</button><button class=${btnP} onClick=${saveRaw}>Save</button></div></div><//>`}</div>`;
+}
+
+function App() {
+  const [db, setDb] = useState(load), [user, setUser] = useState(null), [page, setPage] = useState('dashboard'), [open, setOpen] = useState(false), [msg, setMsg] = useState(''), [viewId, setViewId] = useState(null), [cmpV, setCmpV] = useState(null), [printNow, setPrintNow] = useState(false), [preset, setPreset] = useState('');
+  const save = useCallback(fn => setDb(prev => { const n = JSON.parse(JSON.stringify(prev)); fn(n); try { localStorage.setItem(KEY, JSON.stringify(n)); } catch (e) {} return n; }), []);
+  const replace = useCallback(n => { try { localStorage.setItem(KEY, JSON.stringify(n)); } catch (e) {} setDb(n); }, []);
+  const toast = useCallback(m => { setMsg(m); clearTimeout(window.__t); window.__t = setTimeout(() => setMsg(''), 3600); }, []);
+  const dbRef = useRef(db); dbRef.current = db;
+  useEffect(() => {
+    const tick = () => { const a = autoGet(); if (!a.on || !a.last || today() <= a.last) return; autoSet({ on: true, last: today() }); const d = addDays(today(), -1); toast('Midnight backup: saving the data backup and reports for ' + fmtD(d) + '.'); runDaily(dbRef.current, d, toast); };
+    tick(); const t = setInterval(tick, 15000); return () => clearInterval(t);
+  }, []);
+  const openView = (id, pr) => { setViewId(id); setPrintNow(!!pr); };
+  useEffect(() => { if (viewId && printNow) { const t = setTimeout(() => { setPrintNow(false); doPrint(toast); }, 350); return () => clearTimeout(t); } }, [viewId, printNow]);
+  if (!user) return html`<${Login} db=${db} onLogin=${u => { setUser(u); setPage('dashboard'); }} />`;
+  const me = db.users.find(u => u.id === user.id) || user;
+  const isAdmin = me.role === 'admin';
+  const can = p => isAdmin || (!ADMIN_ONLY.includes(p) && !!(db.perms.user && db.perms.user[p]));
+  const nav = [['dashboard', 'Front Office Dashboard', 'dashboard', 1], ['tape', 'Room Tape Chart', 'tape', 1], ['booking', 'Reservation & Check-In', 'booking', 1], ['pos', 'POS & Billing', 'pos', 1], ['invoices', 'Invoices', 'list', 1],
+    ['reports', 'Reports', 'report', can('reports')], ['production', 'Production & Costing', 'prod', can('production')], ['settings', 'Settings', 'settings', isAdmin]].filter(n => n[3]);
+  const pg = nav.find(n => n[0] === page) ? page : 'dashboard';
+  const props = { db, save, replace, can, user: me, toast, view: openView, go: setPage, preset, pre: setPreset };
+  const vInv = viewId && db.invoices.find(i => i.id === viewId), invCfg = Object.assign({}, db.inv, { compact: cmpV === null ? !!db.inv.compact : cmpV });
+  const body = { dashboard: Dashboard, tape: Tape, booking: Booking, pos: POS, invoices: Invoices, reports: Reports, production: Production, settings: Settings }[pg];
+  return html`<div class="h-full flex">
+    ${open && html`<div class="fixed inset-0 z-30 md:hidden" style=${{ background: 'rgba(0,0,0,.4)' }} onClick=${() => setOpen(false)}></div>`}
+    <aside class=${'fixed md:static z-40 inset-y-0 left-0 w-60 shrink-0 flex flex-col text-[var(--side-ink)] transition-transform ' + (open ? '' : '-translate-x-full md:translate-x-0')} style=${{ background: 'var(--side)', paddingTop: 'env(safe-area-inset-top,0px)' }}>
+      <div class="px-4 py-4 flex items-center gap-2 text-white border-b border-white/10"><${Icon} n="building" size=${22} /><div><div class="font-semibold leading-tight">FortuneNEXT</div><div class="text-[11px] opacity-70">Property Management</div></div></div>
+      <nav class="flex-1 overflow-y-auto py-2">${nav.map(n => html`<button key=${n[0]} onClick=${() => { setPage(n[0]); setOpen(false); }} class=${'w-full flex items-center gap-3 px-4 py-2.5 text-sm text-left ' + (pg === n[0] ? 'bg-white/10 text-white border-l-[3px] border-[#4cc3d1]' : 'border-l-[3px] border-transparent hover:bg-white/5')}><${Icon} n=${n[2]} />${n[1]}</button>`)}</nav>
+      <div class="p-4 border-t border-white/10 text-sm"><div class="text-white font-medium">${me.name}</div><div class="text-xs opacity-70 mb-2">${isAdmin ? 'Administrator' : 'User'}</div>
+        <button id="side-backup" class="flex items-center gap-2 text-xs opacity-80 hover:opacity-100 mb-2" onClick=${() => saveFile('fortunenext-backup-' + today() + (isAdmin ? '' : '-no-passwords') + '.json', () => JSON.stringify(isAdmin ? db : Object.assign({}, db, { users: db.users.map(u => Object.assign({}, u, { pw: '' })) }), null, 1), toast)}><${Icon} n="download" size=${14} /> Download backup (JSON)</button>
+        <button class="flex items-center gap-2 text-xs opacity-80 hover:opacity-100" onClick=${() => setUser(null)}><${Icon} n="out" size=${14} /> Sign out</button></div></aside>
+    <main class="flex-1 min-w-0 overflow-y-auto">
+      <div class="md:hidden sticky top-0 z-20 flex items-center gap-3 px-4 h-12 border-b border-line bg-white" style=${{ top: 'env(safe-area-inset-top,0px)' }}><button aria-label="Menu" onClick=${() => setOpen(true)}><${Icon} n="menu" size=${22} /></button><span class="font-semibold">FortuneNEXT</span></div>
+      <div class="p-4 md:p-6 max-w-[1500px]" key=${pg}><${body} ...${props} /></div></main>
+    ${vInv && html`<${Modal} wide=${true} onClose=${() => setViewId(null)}><div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-line"><div class="font-semibold">Invoice ${invNo(vInv)} <span class="text-xs font-normal text-muted ml-2">${vInv.status === 'open' ? 'Open: still accepting items' : vInv.status === 'void' ? 'Void: ' + (vInv.voidReason || '') : vInv.status === 'merged' ? 'Merged' : 'Final'}</span></div>
+      <div class="flex flex-wrap gap-2"><label class="flex items-center gap-1.5 text-sm px-2"><input id="inv-compact" type="checkbox" checked=${invCfg.compact} onChange=${e => setCmpV(e.target.checked)} />Compact size</label><button class=${btnS + ' !h-8'} onClick=${() => saveFile(invNo(vInv) + '.xlsx', () => xlsxBytes(invoiceSheet(vInv, infoFor(db, vInv), db.inv)), toast)}><${Icon} n="download" /> Download Excel</button>
+        <button class=${btnP + ' !h-8'} onClick=${() => doPrint(toast)}><${Icon} n="download" /> Print</button>
+        <button class=${btnS + ' !h-8'} onClick=${() => saveFile(invNo(vInv) + '.pdf', () => invoicePdf(vInv, infoFor(db, vInv), invCfg), toast)}><${Icon} n="download" /> Download PDF</button>
+      <button class=${btnS + ' !px-2 !h-8'} onClick=${() => setViewId(null)} aria-label="Close"><${Icon} n="x" /></button></div></div><div class="p-3 sm:p-5 bg-slate-100"><div id="print-area"><${InvoiceView} inv=${vInv} info=${infoFor(db, vInv)} cfg=${invCfg} /></div></div><//>`}
+    ${msg && html`<div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded text-sm text-white shadow-lg max-w-[90vw]" style=${{ background: 'var(--ink)' }} role="status">${msg}</div>`}
+  </div>`;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+</script>
+<!-- v14: occupancy report, multi-room folio -->
+
+</body></html>
